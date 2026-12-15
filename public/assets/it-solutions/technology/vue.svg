@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logos:vue" clip-path="url(#clip0_0_36)">
+<path id="Vector" d="M12.7984 -3.46452e-07H15.9974L8 15.9855L0.00261599 -3.46452e-07H6.12061L8 3.70679L9.8394 -3.46452e-07H12.7984Z" fill="#41B883"/>
+<path id="Vector_2" d="M0.00261599 -3.46452e-07L8 15.9855L15.9974 -3.46452e-07H12.7984L8 9.59131L3.16158 -3.46452e-07H0.00261599Z" fill="#41B883"/>
+<path id="Vector_3" d="M3.16158 -3.46452e-07L8 9.63765L12.7984 -3.46452e-07H9.8394L8 3.70679L6.12061 -3.46452e-07H3.16158Z" fill="#35495E"/>
+</g>
+<defs>
+<clipPath id="clip0_0_36">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
