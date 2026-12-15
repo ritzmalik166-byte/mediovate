@@ -445,7 +445,7 @@ export const INDUSTRIES_ROW_1: IndustryTile[] = [
     icon: "/assets/figma/icons/graduation-cap.svg",
     image: "/assets/figma/images/industry-education.png",
     href: "#contact",
-    desktopWidthClass: "lg:w-[330px] lg:shrink-0",
+    desktopWidthClass: "lg:w-[270px] xl:w-[330px] lg:shrink-0",
   },
   {
     title: "Real estate",
@@ -455,7 +455,7 @@ export const INDUSTRIES_ROW_1: IndustryTile[] = [
     icon: "/assets/figma/icons/building.svg",
     image: "/assets/figma/images/industry-real-estate.png",
     href: "#contact",
-    desktopWidthClass: "lg:w-[310px] lg:shrink-0",
+    desktopWidthClass: "lg:w-[255px] xl:w-[310px] lg:shrink-0",
   },
 ];
 

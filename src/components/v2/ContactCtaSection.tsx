@@ -59,9 +59,9 @@ export default function ContactCtaSection() {
         className="pointer-events-none absolute left-[1060px] top-[560px] size-[520px] max-w-none"
       />
 
-      <div className="mv-container relative z-10 flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[72px]">
+      <div className="mv-container relative z-10 flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[44px] xl:gap-[72px]">
         {/* Left Column */}
-        <Reveal className="w-full lg:w-[500px] lg:shrink-0">
+        <Reveal className="w-full lg:w-[44%] lg:shrink-0 xl:w-[500px]">
           <div className="flex flex-col items-start gap-[28px]">
             <SectionEyebrow label={CONTACT_DATA.eyebrow} dark />
 

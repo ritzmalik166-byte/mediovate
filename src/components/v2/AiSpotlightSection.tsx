@@ -21,8 +21,8 @@ export default function AiSpotlightSection() {
 
       <div className="mv-container relative z-10 flex flex-col gap-[48px] lg:gap-[56px]">
         {/* Top Split */}
-        <div className="flex flex-col items-center gap-[48px] lg:flex-row lg:gap-[64px]">
-          <Reveal className="w-full lg:w-[560px] lg:shrink-0">
+        <div className="flex flex-col items-center gap-[48px] lg:flex-row lg:gap-[40px] xl:gap-[64px]">
+          <Reveal className="w-full lg:w-[46%] lg:shrink-0 xl:w-[540px] 2xl:w-[560px]">
             <div className="flex flex-col items-start gap-[24px] lg:gap-[26px]">
               <SectionEyebrow label={AI_SPOTLIGHT_DATA.eyebrow} dark />
 
@@ -66,7 +66,7 @@ export default function AiSpotlightSection() {
           <Reveal delayMs={120} className="w-full flex-1">
             <div className="relative mx-auto w-full max-w-[576px] lg:h-[440px]">
               {/* Main Backdrop Image */}
-              <div className="relative h-[340px] w-full overflow-hidden rounded-[28px] sm:h-[400px] lg:ml-[76px] lg:mt-[10px] lg:h-[420px] lg:w-[500px]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] sm:h-[380px] sm:aspect-auto lg:ml-[48px] lg:mt-[10px] lg:h-[400px] lg:w-[calc(100%-48px)] xl:ml-[76px] xl:h-[420px] xl:w-[500px]">
                 <Image
                   src={AI_SPOTLIGHT_DATA.visualImage}
                   alt={AI_SPOTLIGHT_DATA.visualImageAlt}
@@ -129,7 +129,7 @@ export default function AiSpotlightSection() {
               </div>
 
               {/* Floating Voice Chip */}
-              <div className="relative z-20 ml-auto mt-3 flex w-fit items-center gap-[10px] rounded-[999px] border border-[#ffffff24] bg-[#111c3a] py-[10px] pl-[10px] pr-[16px] shadow-[0_16px_15px_rgba(10,26,64,0.35)] lg:absolute lg:left-[300px] lg:top-[370px] lg:mt-0">
+              <div className="relative z-20 ml-auto mt-3 flex w-fit items-center gap-[10px] rounded-[999px] border border-[#ffffff24] bg-[#111c3a] py-[10px] pl-[10px] pr-[16px] shadow-[0_16px_15px_rgba(10,26,64,0.35)] lg:absolute lg:right-0 lg:top-[350px] lg:mt-0 xl:left-[300px] xl:right-auto xl:top-[370px]">
                 <div className="rounded-[999px] bg-[#1a69fd] p-[7px]">
                   <img
                     src={voiceChip.icon}
