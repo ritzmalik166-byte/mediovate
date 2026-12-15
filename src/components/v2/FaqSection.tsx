@@ -10,9 +10,9 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="w-full bg-white py-[72px] lg:py-[120px]">
-      <div className="mv-container flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[80px]">
+      <div className="mv-container flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[48px] xl:gap-[80px]">
         {/* Left Column */}
-        <Reveal className="w-full lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0">
+        <Reveal className="w-full lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0 xl:w-[400px]">
           <div className="flex flex-col items-start gap-[24px]">
             <SectionEyebrow label={FAQ_DATA.eyebrow} />
 

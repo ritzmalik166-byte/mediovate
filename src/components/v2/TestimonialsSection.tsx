@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
         <Reveal delayMs={80}>
           <div className="flex flex-col gap-[24px] lg:flex-row lg:items-stretch">
             {/* Featured Quote Card */}
-            <article className="mv-card-lift-dark relative flex w-full flex-col gap-[28px] overflow-hidden rounded-[28px] bg-[#050b1a] p-[28px] sm:p-[36px] lg:w-[720px] lg:shrink-0 lg:p-[48px]">
+            <article className="mv-card-lift-dark relative flex w-full flex-col gap-[28px] overflow-hidden rounded-[28px] bg-[#050b1a] p-[28px] sm:p-[36px] lg:w-[56%] lg:shrink-0 lg:p-[40px] xl:w-[720px] xl:p-[48px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute left-[480px] top-[-80px] size-[300px]"

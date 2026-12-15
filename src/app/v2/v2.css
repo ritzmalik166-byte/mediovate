@@ -45,7 +45,19 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .mv-v2-root .mv-container {
+    padding-inline: 3.5rem;
+  }
+}
+
 @media (min-width: 1280px) {
+  .mv-v2-root .mv-container {
+    padding-inline: clamp(3.5rem, 6vw, 72px);
+  }
+}
+
+@media (min-width: 1440px) {
   .mv-v2-root .mv-container {
     padding-inline: 120px;
   }

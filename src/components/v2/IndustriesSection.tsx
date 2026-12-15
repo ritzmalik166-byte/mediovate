@@ -20,7 +20,7 @@ function IndustryCard({
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+          className="object-cover object-[center_25%] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#050b1a26] via-[#050b1a99] via-[40%] to-[#050b1af5]" />
       </div>
@@ -116,7 +116,7 @@ export default function IndustriesSection() {
               >
                 <IndustryCard
                   tile={tile}
-                  className="h-[360px] sm:h-[400px] lg:h-[420px]"
+                  className="min-h-[360px] sm:min-h-[400px] lg:h-[420px]"
                 />
               </Reveal>
             ))}
@@ -125,7 +125,10 @@ export default function IndustriesSection() {
           <div className="grid grid-cols-1 gap-[20px] sm:grid-cols-2 lg:grid-cols-4">
             {INDUSTRIES_DATA.row2.map((tile, index) => (
               <Reveal key={tile.title} delayMs={index * 60}>
-                <IndustryCard tile={tile} className="h-[350px] lg:h-[380px]" />
+                <IndustryCard
+                  tile={tile}
+                  className="min-h-[350px] lg:h-full lg:min-h-[380px]"
+                />
               </Reveal>
             ))}
           </div>

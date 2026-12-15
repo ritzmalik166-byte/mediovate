@@ -46,7 +46,7 @@ export default function ServicesOverviewSection() {
               return (
                 <Reveal key={service.number} delayMs={index * 80}>
                   <article
-                    className={`group flex h-full flex-col overflow-hidden rounded-[24px] sm:flex-row lg:h-[490px] ${
+                    className={`group flex h-full flex-col overflow-hidden rounded-[24px] sm:flex-row lg:min-h-[490px] ${
                       isDark
                         ? "mv-card-lift-dark bg-[#050b1a]"
                         : "mv-card-lift border border-[#c9dcff] bg-[#e8f0ff]"
@@ -129,13 +129,13 @@ export default function ServicesOverviewSection() {
                       </div>
                     </div>
 
-                    <div className="relative h-[220px] w-full shrink-0 overflow-hidden sm:h-auto sm:w-[220px] lg:w-[250px]">
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:w-[210px] lg:w-[200px] xl:w-[250px]">
                       <Image
                         src={service.image}
                         alt={service.title}
                         fill
                         sizes="(max-width: 640px) 100vw, 250px"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     </div>
                   </article>

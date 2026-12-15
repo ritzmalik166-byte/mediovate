@@ -28,8 +28,8 @@ export default function TrustStatsSection() {
 
           <div className="flex flex-col gap-[20px] lg:flex-row lg:items-stretch">
             {/* Stat Feature */}
-            <Reveal className="w-full lg:w-[500px] lg:shrink-0" delayMs={60}>
-              <div className="mv-card-lift-dark relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-[32px] bg-[#050b1a] p-[32px] lg:h-[360px] lg:p-[40px]">
+            <Reveal className="w-full lg:w-[42%] lg:shrink-0 xl:w-[500px]" delayMs={60}>
+              <div className="mv-card-lift-dark relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-[32px] bg-[#050b1a] p-[32px] lg:min-h-[360px] lg:p-[40px]">
                 <img
                   src={featuredStat.ellipseMotif}
                   alt=""
@@ -83,7 +83,7 @@ export default function TrustStatsSection() {
             </Reveal>
 
             {/* Right Stat Tiles */}
-            <div className="flex flex-1 flex-col gap-[20px] lg:h-[360px]">
+            <div className="flex flex-1 flex-col gap-[20px] lg:min-h-[360px]">
               <div className="grid grid-cols-1 gap-[20px] sm:grid-cols-2 lg:flex-1">
                 {topStats.map((stat, idx) => (
                   <Reveal
