@@ -163,7 +163,7 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="bg-white">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-10 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-20 xl:py-[120px]">
           <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0 xl:w-[400px]">
             <Eyebrow>FAQ</Eyebrow>

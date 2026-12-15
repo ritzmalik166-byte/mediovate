@@ -167,7 +167,7 @@ export default function TestimonialsSection() {
 
   return (
     <section id="testimonials" className="bg-[#faf6f0]">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-16 xl:py-[120px]">
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
             <div className="flex max-w-[620px] flex-col items-start gap-5">

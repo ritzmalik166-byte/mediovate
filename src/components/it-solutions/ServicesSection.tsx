@@ -312,7 +312,7 @@ function ServiceCard({
 export default function ServicesSection() {
   return (
     <section id="services" className="w-full bg-white">
-      <div className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:px-[120px] xl:py-[120px]">
+      <div className="mx-auto w-full px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:px-[120px] xl:py-[120px]">
         <div className="flex flex-col gap-10 md:gap-12 xl:gap-[64px]">
           {/* Header row */}
           <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">

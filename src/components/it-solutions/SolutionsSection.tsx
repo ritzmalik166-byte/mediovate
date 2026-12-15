@@ -168,7 +168,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
 export default function SolutionsSection() {
   return (
     <section id="solutions" className="bg-[#faf6f0]">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-20 xl:py-[120px]">
           {/* Left column */}
           <div className="flex w-full flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[320px] lg:shrink-0 xl:w-[380px] xl:gap-7">
@@ -217,7 +217,7 @@ export default function SolutionsSection() {
           </div>
 
           {/* Solution cards */}
-          <ul className="grid min-w-0 flex-1 grid-cols-1 gap-5 sm:grid-cols-2 min-[90rem]:grid-cols-[350px_350px]">
+          <ul className="grid min-w-0 flex-1 grid-cols-1 gap-5 sm:grid-cols-2">
             {SOLUTIONS.map((solution) => (
               <SolutionCard key={solution.title} solution={solution} />
             ))}

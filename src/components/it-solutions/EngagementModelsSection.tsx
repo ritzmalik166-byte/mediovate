@@ -157,7 +157,7 @@ function ModelCard({ model }: { model: Model }) {
 export default function EngagementModelsSection() {
   return (
     <section id="engagement" className="bg-white">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-16 xl:py-[120px]">
           <div className="flex flex-col items-center gap-5 text-center">
             <Eyebrow>Engagement models</Eyebrow>

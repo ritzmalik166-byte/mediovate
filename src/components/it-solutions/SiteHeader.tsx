@@ -24,7 +24,7 @@ const NAV_ITEMS = [
   { label: "Why Mediovate", id: "why-mediovate" },
 ] as const;
 
-const CONTAINER = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]";
+const CONTAINER = "mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]";
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);

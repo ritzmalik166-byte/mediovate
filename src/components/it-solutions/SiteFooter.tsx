@@ -87,7 +87,7 @@ const columnItemClassName =
 export default function SiteFooter() {
   return (
     <footer className="bg-[#0e0b09]">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col items-start gap-10 pb-8 pt-14 md:gap-12 xl:gap-[56px] xl:pb-[40px] xl:pt-[80px]">
           {/* Top */}
           <div className="flex w-full flex-col items-start gap-10 lg:flex-row lg:justify-between">

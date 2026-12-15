@@ -327,14 +327,14 @@ export default function HeroSection() {
           alt=""
           width={1100}
           height={1100}
-          className="its-glow-pulse absolute top-[-420px] left-[calc(50%-80px)] size-[1100px] max-w-none"
+          className="its-glow-pulse absolute top-[-420px] left-[calc(50%-80px)] size-[1100px] xl:right-[-300px] xl:left-auto max-w-none"
         />
         <Image
           src={`${ASSETS}/glow-deep.svg`}
           alt=""
           width={900}
           height={900}
-          className="absolute top-[420px] left-[calc(50%-1100px)] size-[900px] max-w-none"
+          className="absolute top-[420px] left-[calc(50%-1100px)] size-[900px] xl:left-[-380px] max-w-none"
         />
         <div
           className="its-grid-pan absolute inset-0 opacity-7"
@@ -345,7 +345,7 @@ export default function HeroSection() {
             backgroundPosition: "calc(50% + 40px) 0",
           }}
         />
-        <div className="absolute top-[120px] left-[calc(50%-65.77px)] flex size-[858.375px] items-center justify-center">
+        <div className="absolute top-[120px] left-[calc(50%-65.77px)] flex xl:right-[-72.6px] xl:left-auto size-[858.375px] items-center justify-center">
           <div className="flex size-[760px] flex-none rotate-8 items-center justify-center">
             <Image
               src={`${ASSETS}/star-motif.svg`}
@@ -365,7 +365,7 @@ export default function HeroSection() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-12 px-5 pt-[124px] pb-14 sm:px-8 md:pt-[140px] lg:px-12 xl:flex-row xl:items-start xl:justify-between xl:gap-5 xl:px-[120px] xl:pt-[176px] xl:pb-10 min-[90rem]:justify-start min-[90rem]:gap-0 min-[90rem]:pb-[3px]">
+      <div className="relative mx-auto flex w-full flex-col gap-12 px-5 pt-[124px] pb-14 sm:px-8 md:pt-[140px] lg:px-12 xl:flex-row xl:items-start xl:justify-between xl:gap-5 xl:px-[120px] xl:pt-[176px] xl:pb-10 min-[90rem]:pb-[3px]">
         <div className="flex w-full min-w-0 flex-col items-start gap-6 xl:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:w-[660px] min-[90rem]:flex-none">
           <div
             className="its-hero-in flex max-w-full items-center gap-[10px] rounded-full border border-[#ffffff1f] bg-[#ffffff0f] py-[8px] pr-[16px] pl-[8px]"
