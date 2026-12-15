@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logos:kotlin-icon" clip-path="url(#clip0_0_58)">
+<path id="Vector" d="M44 44H0V0H44L22 21.9912L44 44Z" fill="url(#paint0_linear_0_58)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_58" x1="43.996" y1="-0.00483796" x2="0.00439903" y2="44.0044" gradientUnits="userSpaceOnUse">
+<stop offset="0.00344" stop-color="#E44857"/>
+<stop offset="0.4689" stop-color="#C711E1"/>
+<stop offset="1" stop-color="#7F52FF"/>
+</linearGradient>
+<clipPath id="clip0_0_58">
+<rect width="44" height="44" fill="white"/>
+</clipPath>
+</defs>
+</svg>

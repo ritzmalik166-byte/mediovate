@@ -1,0 +1,15 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as TrustStatsSection } from "./TrustStatsSection";
+export { default as ServicesOverviewSection } from "./ServicesOverviewSection";
+export { default as SolutionsSection } from "./SolutionsSection";
+export { default as AiSpotlightSection } from "./AiSpotlightSection";
+export { default as IndustriesSection } from "./IndustriesSection";
+export { default as PortfolioSection } from "./PortfolioSection";
+export { default as WhyMediovateSection } from "./WhyMediovateSection";
+export { default as ProcessSection } from "./ProcessSection";
+export { default as TechStackSection } from "./TechStackSection";
+export { default as EngagementModelsSection } from "./EngagementModelsSection";
+export { default as TestimonialsSection } from "./TestimonialsSection";
+export { default as FaqSection } from "./FaqSection";
+export { default as ContactCtaSection } from "./ContactCtaSection";
+export { default as FooterSection } from "./FooterSection";

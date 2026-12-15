@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="logos:angular-icon" clip-path="url(#clip0_0_39)">
+<path id="Vector" d="M15.9969 2.66739L15.4193 11.2376L9.89745 -9.68575e-08L15.9969 2.66739ZM12.1722 13.7491L7.9999 15.9989L3.82745 13.7491L4.67607 11.8056H11.3236L12.1722 13.7491ZM7.9999 4.26562L10.1862 9.28856H5.81346L7.9999 4.26562ZM0.574405 11.2376L0.00280434 2.66739L6.10223 -9.68575e-08L0.574405 11.2376Z" fill="url(#paint0_linear_0_39)"/>
+<path id="Vector_2" d="M15.9969 2.66739L15.4193 11.2376L9.89745 -9.68575e-08L15.9969 2.66739ZM12.1722 13.7491L7.9999 15.9989L3.82745 13.7491L4.67607 11.8056H11.3236L12.1722 13.7491ZM7.9999 4.26562L10.1862 9.28856H5.81346L7.9999 4.26562ZM0.574405 11.2376L0.00280434 2.66739L6.10223 -9.68575e-08L0.574405 11.2376Z" fill="url(#paint1_linear_0_39)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_39" x1="4.01268" y1="14.5476" x2="15.3796" y2="8.83157" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E40035"/>
+<stop offset="0.24" stop-color="#F60A48"/>
+<stop offset="0.352" stop-color="#F20755"/>
+<stop offset="0.494" stop-color="#DC087D"/>
+<stop offset="0.745" stop-color="#9717E7"/>
+<stop offset="1" stop-color="#6C00F5"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_39" x1="3.49959" y1="1.92914" x2="10.9401" y2="10.9106" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF31D9"/>
+<stop offset="1" stop-color="#FF5BE1" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_39">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+</defs>
+</svg>
