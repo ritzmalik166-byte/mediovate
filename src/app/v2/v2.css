@@ -31,11 +31,11 @@
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-/* Shared 1440px Figma grid container (1200px inner content at 120px side padding) */
+/* Shared full-width container (no max width; side padding only) */
 .mv-v2-root .mv-container {
   margin-inline: auto;
   width: 100%;
-  max-width: 1440px;
+  max-width: none;
   padding-inline: 1.25rem;
 }
 

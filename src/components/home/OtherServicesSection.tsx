@@ -199,7 +199,7 @@ export default function OtherServicesSection() {
       id="other-services"
       className="scroll-mt-24 overflow-hidden bg-white pt-4 pb-8 lg:py-0"
     >
-      <div className="mx-auto max-w-[1366px] px-4 md:px-8 lg:px-10">
+      <div className="mx-auto px-4 md:px-8 lg:px-10">
         <div className="flex flex-col items-center">
           <h2 className="text-center font-sans text-[14px] font-semibold uppercase leading-normal text-[#A87C4F] md:text-[15px] lg:text-[16px]">
             Our Other Services
@@ -225,7 +225,7 @@ export default function OtherServicesSection() {
         id="other-services-content"
         className="mt-8 bg-[#FFF5EB] py-8 md:mt-10 md:py-10 lg:mt-10 lg:py-12 xl:mt-12 xl:py-14"
       >
-        <div className="mx-auto flex max-w-[1366px] flex-col items-stretch gap-8 px-4 md:gap-10 md:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-8 lg:px-8 xl:flex xl:flex-row xl:justify-center xl:gap-0 xl:px-10">
+        <div className="mx-auto flex flex-col items-stretch gap-8 px-4 md:gap-10 md:px-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-8 lg:px-8 xl:flex xl:flex-row xl:justify-center xl:gap-0 xl:px-10">
           <div className="w-full shrink-0 max-lg:max-w-[560px] max-lg:self-center lg:col-start-1 lg:row-start-1 lg:w-full lg:max-w-none lg:pt-0 xl:w-[320px] xl:max-w-none xl:pt-4">
             <h3 className="w-full text-center font-sans text-[24px] leading-[34px] text-black md:text-[28px] md:leading-[40px] lg:text-left xl:w-[363px] xl:text-[36px] xl:leading-[50px]">
               <span className="font-extrabold">Creative Agency Services</span>{" "}

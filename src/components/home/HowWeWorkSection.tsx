@@ -195,7 +195,7 @@ export default function HowWeWorkSection() {
       id="how-we-work"
       className="scroll-mt-24 bg-[#A87C4F] pt-5 pb-10 md:py-12 lg:h-[811px] lg:py-0"
     >
-      <div className="mx-auto flex h-full max-w-[1366px] flex-col px-4 md:px-8 lg:px-10 lg:py-14">
+      <div className="mx-auto flex h-full flex-col px-4 md:px-8 lg:px-10 lg:py-14">
         <div id="how-we-work-content" className="flex flex-col items-center text-white">
           <h2 className="text-center font-sans text-[32px] font-medium leading-[40px] text-white md:text-[44px] md:leading-[52px] lg:text-[60px] lg:leading-[54px]">
             How We Work

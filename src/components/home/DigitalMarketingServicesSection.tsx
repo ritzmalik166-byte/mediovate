@@ -223,7 +223,7 @@ export default function DigitalMarketingServicesSection() {
       id="digital-marketing"
       className="scroll-mt-24 overflow-hidden bg-white pt-5 pb-10 md:py-12 lg:py-12 xl:py-16"
     >
-      <div className="mx-auto max-w-[1366px] px-4 md:px-8 lg:px-8 xl:px-10">
+      <div className="mx-auto px-4 md:px-8 lg:px-8 xl:px-10">
         <div
           id="digital-marketing-content"
           className="flex flex-col items-center gap-5 text-center md:gap-6 lg:items-start lg:gap-4 xl:flex-row xl:justify-between xl:gap-0 xl:text-left"
