@@ -43,19 +43,13 @@ body {
 @utility section-container {
   margin-inline: auto;
   width: 100%;
-  max-width: 1366px;
+  max-width: none;
   padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
 @media (min-width: 1366px) {
   .section-container {
     padding-inline: 2.5rem;
-  }
-}
-
-@media (min-width: 1920px) {
-  .section-container {
-    max-width: min(1366px, 90vw);
   }
 }
 

@@ -33,7 +33,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 export default function TrustStatsSection() {
   return (
     <section className="w-full bg-[#faf6f0]">
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-12 pb-16 md:gap-14 md:pb-20 xl:gap-[72px] xl:pb-[100px]">
           {/* Stats band */}
           <div className="flex flex-col gap-8 border-b border-[#e9e0d5] py-[36px] xl:flex-row xl:items-start xl:gap-0">

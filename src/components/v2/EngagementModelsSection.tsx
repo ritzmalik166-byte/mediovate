@@ -32,7 +32,7 @@ export default function EngagementModelsSection() {
             return (
               <Reveal key={model.title} delayMs={idx * 75}>
                 <article
-                  className={`relative flex h-full min-h-[420px] flex-col gap-[20px] overflow-hidden rounded-[26px] p-[28px] lg:h-[492px] lg:p-[36px] ${
+                  className={`relative flex h-full min-h-[420px] flex-col gap-[20px] overflow-hidden rounded-[26px] p-[28px] lg:min-h-[492px] lg:p-[36px] ${
                     isDark
                       ? "mv-card-lift-dark bg-[#050b1a]"
                       : "mv-card-lift border border-[#e3e8f2] bg-[#f5f8fd]"

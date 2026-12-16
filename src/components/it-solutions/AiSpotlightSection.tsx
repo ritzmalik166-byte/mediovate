@@ -221,12 +221,12 @@ export default function AiSpotlightSection() {
         className="pointer-events-none absolute -left-[300px] -top-[300px] size-[900px] max-w-none"
       />
 
-      <div className="relative mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-14 xl:py-[120px]">
           {/* Top */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">
             {/* Copy */}
-            <div className="flex min-w-0 flex-col items-start gap-6 lg:flex-1 xl:gap-[26px] min-[90rem]:w-[560px] min-[90rem]:flex-none">
+            <div className="flex min-w-0 flex-col items-start gap-6 lg:flex-1 xl:gap-[26px]">
               <Eyebrow>AI development</Eyebrow>
 
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.06] tracking-[-0.85px] text-white md:text-[44px] md:tracking-[-1.1px] xl:text-[56px] xl:tracking-[-1.4px]">

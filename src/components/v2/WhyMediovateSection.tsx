@@ -38,8 +38,8 @@ export default function WhyMediovateSection() {
         {/* Body */}
         <div className="flex flex-col gap-[20px] lg:flex-row lg:items-stretch">
           {/* Left Team Image Card */}
-          <Reveal className="w-full lg:w-[380px] lg:shrink-0">
-            <div className="group relative flex h-[420px] flex-col justify-end overflow-hidden rounded-[24px] p-[24px] sm:h-[480px] lg:h-[556px]">
+          <Reveal className="w-full lg:w-[330px] lg:shrink-0 xl:w-[380px]">
+            <div className="group relative flex h-[380px] flex-col justify-end overflow-hidden rounded-[24px] p-[24px] sm:h-[460px] lg:h-full lg:min-h-[556px]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
@@ -49,7 +49,7 @@ export default function WhyMediovateSection() {
                   alt={WHY_MEDIOVATE_DATA.teamImageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 380px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  className="object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-[#050b1a00] from-50% to-[#050b1ad9]" />
               </div>
@@ -79,7 +79,7 @@ export default function WhyMediovateSection() {
           <div className="grid flex-1 grid-cols-1 gap-[20px] sm:grid-cols-2">
             {WHY_MEDIOVATE_DATA.reasons.map((reason, index) => (
               <Reveal key={reason.title} delayMs={index * 60}>
-                <article className="mv-card-lift flex h-full min-h-[164px] items-start gap-[18px] rounded-[20px] border border-[#e3e8f2] bg-[#f5f8fd] p-[24px] lg:h-[172px] lg:p-[26px]">
+                <article className="mv-card-lift flex h-full min-h-[164px] items-start gap-[18px] rounded-[20px] border border-[#e3e8f2] bg-[#f5f8fd] p-[24px] lg:min-h-[172px] lg:p-[26px]">
                   <div className="shrink-0 rounded-[14px] border border-[#e3e8f2] bg-white p-[12px]">
                     <FigmaIconBox
                       src={reason.icon}

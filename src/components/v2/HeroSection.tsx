@@ -69,7 +69,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative w-full overflow-hidden bg-[#050b1a] lg:h-[820px]"
+      className="relative flex w-full flex-col justify-center overflow-hidden bg-[#050b1a] min-h-[640px] sm:min-h-[720px] lg:min-h-[clamp(820px,56.94vw,1080px)]"
     >
       {/* Background image + Figma blend & gradient overlays */}
       <div
@@ -82,7 +82,7 @@ export default function HeroSection() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-bottom"
+          className="object-cover object-[72%_top] sm:object-[62%_top] lg:object-top"
         />
         <div className="absolute inset-0 bg-[#1a69fd33] mix-blend-color" />
       </div>
@@ -100,7 +100,7 @@ export default function HeroSection() {
       {/* Centre shade */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[150px] h-[620px] w-[1200px] -translate-x-1/2"
+        className="pointer-events-none absolute left-1/2 top-[150px] h-[620px] w-[min(1200px,150vw)] -translate-x-1/2"
       >
         <img
           src={HERO_DATA.centreShadeMotif}
@@ -323,7 +323,7 @@ export default function HeroSection() {
       />
 
       {/* Hero Copy */}
-      <div className="mv-container relative z-10 flex flex-col items-center pb-[96px] pt-[152px] sm:pt-[196px] lg:pb-0 lg:pt-[281px]">
+      <div className="mv-container relative z-10 flex flex-col items-center pb-[96px] pt-[152px] sm:pt-[196px] lg:pb-[clamp(88px,8vw,130px)] lg:pt-[clamp(220px,19.5vw,290px)]">
         <div className="flex w-full max-w-[1000px] flex-col items-center gap-[28px]">
           <h1 className="mv-hero-stagger mv-hero-delay-1 w-full text-center font-display text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-[50px] lg:text-[62px] lg:tracking-[-1.86px]">
             <span className="block">{HERO_DATA.headlineLine1}</span>

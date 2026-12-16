@@ -181,7 +181,7 @@ export default function PlatformReachSection() {
       id="platform-reach"
       className="scroll-mt-24 overflow-hidden bg-white pt-4 pb-8 lg:py-0"
     >
-      <div className="mx-auto max-w-[1366px] px-4 md:px-8 lg:px-8 xl:px-10">
+      <div className="mx-auto px-4 md:px-8 lg:px-8 xl:px-10">
         <div className="flex flex-col items-center gap-6 md:gap-8 lg:flex-row lg:items-center lg:justify-center lg:gap-4 xl:gap-0">
           <PlatformEllipse className="order-1 lg:order-none">
             <div className="flex w-full flex-col items-center gap-5 md:gap-8 lg:gap-4 xl:gap-10">

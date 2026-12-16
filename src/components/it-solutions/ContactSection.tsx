@@ -431,12 +431,12 @@ export default function ContactSection() {
         aria-hidden
         width={1000}
         height={1000}
-        className="pointer-events-none absolute left-[-350px] top-[-250px] size-[1000px] max-w-none min-[90rem]:left-[calc(50%-1070px)]"
+        className="pointer-events-none absolute left-[-350px] top-[-250px] size-[1000px] max-w-none"
       />
       {/* Star motif: 520px box at (1060, 560) of the 1440 x 1121 frame */}
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-[41px] right-[-140px] size-[520px] min-[90rem]:right-[calc(50%-860px)]"
+        className="pointer-events-none absolute bottom-[41px] right-[-140px] size-[520px]"
       >
         <div className="absolute inset-[6.42%_8.35%_13.96%_8.35%]">
           <Image
@@ -449,7 +449,7 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
         <div className="relative flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-[72px] xl:py-[120px]">
           {/* Left column */}
           <div className="flex w-full flex-col items-start gap-6 lg:w-[42%] lg:shrink-0 xl:w-[500px] xl:gap-[28px]">

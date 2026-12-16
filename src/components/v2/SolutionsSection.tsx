@@ -8,9 +8,9 @@ export default function SolutionsSection() {
       id="solutions"
       className="w-full bg-[#f5f8fd] py-[72px] lg:py-[120px]"
     >
-      <div className="mv-container flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[80px]">
+      <div className="mv-container flex flex-col items-start gap-[48px] lg:flex-row lg:gap-[48px] xl:gap-[80px]">
         {/* Left Column */}
-        <Reveal className="w-full lg:sticky lg:top-28 lg:w-[380px] lg:shrink-0">
+        <Reveal className="w-full lg:sticky lg:top-28 lg:w-[320px] lg:shrink-0 xl:w-[380px]">
           <div className="flex flex-col items-start gap-[24px] lg:gap-[28px]">
             <SectionEyebrow label={SOLUTIONS_DATA.eyebrow} />
 
@@ -59,7 +59,7 @@ export default function SolutionsSection() {
             return (
               <Reveal key={card.title} delayMs={index * 60}>
                 <article
-                  className={`group flex h-full min-h-[296px] flex-col gap-[16px] rounded-[22px] p-[28px] lg:h-[316px] lg:p-[32px] ${
+                  className={`group flex h-full min-h-[296px] flex-col gap-[16px] rounded-[22px] p-[28px] lg:min-h-[316px] lg:p-[32px] ${
                     isDark
                       ? "mv-card-lift-dark bg-[#050b1a]"
                       : "mv-card-lift border border-[#e3e8f2] bg-white"

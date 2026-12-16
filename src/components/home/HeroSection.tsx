@@ -27,7 +27,7 @@ export default function HeroSection() {
         sizes="100vw"
       />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1366px] flex-col px-4 max-lg:items-center max-lg:justify-end max-lg:pb-10 max-lg:pt-14 md:px-8 md:pt-[76px] lg:px-0 lg:block lg:pt-[88px] lg:pb-0">
+      <div className="relative z-10 mx-auto flex h-full flex-col px-4 max-lg:items-center max-lg:justify-end max-lg:pb-10 max-lg:pt-14 md:px-8 md:pt-[76px] lg:px-0 lg:block lg:pt-[88px] lg:pb-0">
         <div className="flex w-full items-center justify-center max-lg:w-full lg:h-full lg:w-[52%] lg:justify-start">
           <HeroContent />
         </div>

@@ -87,7 +87,7 @@ export default function FlagshipServiceSection() {
       id="flagship-service"
       className="scroll-mt-24 bg-white pt-4 pb-8 lg:py-0"
     >
-      <div className="mx-auto max-w-[1366px] px-4 md:px-8 lg:px-8 xl:px-10">
+      <div className="mx-auto px-4 md:px-8 lg:px-8 xl:px-10">
         <div className="flex flex-col gap-5 max-lg:gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)] lg:items-start lg:gap-x-6 xl:grid-cols-[397px_1fr] xl:gap-x-16">
           <div className="flex min-w-0 flex-col">
             <h2 className="text-center font-sans text-[28px] font-medium leading-normal text-black md:text-[36px] lg:text-left lg:text-[44px] xl:text-[50px]">

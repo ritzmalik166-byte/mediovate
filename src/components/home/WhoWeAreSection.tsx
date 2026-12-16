@@ -96,7 +96,7 @@ export default function WhoWeAreSection() {
       id="who-we-are"
       className="scroll-mt-24 bg-white pt-4 pb-8 md:py-10 lg:py-10 xl:py-11 "
     >
-      <div className="mx-auto max-w-[1366px] px-4 md:px-8 lg:px-8 xl:px-10 xl:py-12">
+      <div className="mx-auto px-4 md:px-8 lg:px-8 xl:px-10 xl:py-12">
         <div className="flex flex-col items-stretch gap-8 max-lg:gap-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-6 xl:flex xl:flex-row xl:gap-x-0">
           <div className="contents lg:block lg:col-start-1">
             <div className="max-lg:order-1" id="who-we-are-content">

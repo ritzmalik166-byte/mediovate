@@ -77,13 +77,13 @@ export default function PortfolioSection() {
           {visibleProjects.map((project, index) => (
             <Reveal key={project.id} delayMs={index * 70}>
               <article className="mv-card-lift group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#e3e8f2] bg-white">
-                <div className="relative h-[230px] w-full overflow-hidden p-[20px] sm:h-[250px]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden p-[20px]">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                    className="object-cover object-[center_20%] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                   />
                   <span className="relative z-10 inline-flex rounded-[999px] bg-white px-[12px] py-[6px] font-sans text-[12px] font-semibold leading-[1.5] text-[#0b1220]">
                     {project.tag}
@@ -160,9 +160,9 @@ export default function PortfolioSection() {
           <div className="mv-card-lift-dark relative flex flex-col items-start justify-between gap-[28px] overflow-hidden rounded-[32px] bg-gradient-to-r from-[#1556d6] to-[#3d8bff] px-[28px] py-[36px] sm:px-[44px] sm:py-[44px] lg:flex-row lg:items-center lg:gap-[40px] lg:px-[64px] lg:py-[56px]">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[860px] top-[-154.85px] flex size-[426.981px] items-center justify-center"
+              className="pointer-events-none absolute right-[-110px] top-[-154.85px] flex size-[360px] items-center justify-center sm:size-[426.981px] xl:left-[860px] xl:right-auto"
             >
-              <div className="size-[360px] -rotate-12">
+              <div className="size-[300px] -rotate-12 sm:size-[360px]">
                 <img
                   src={midPageBanner.largeStarMotif}
                   alt=""
@@ -173,7 +173,7 @@ export default function PortfolioSection() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-[740px] top-[150px] size-[120px]"
+              className="pointer-events-none absolute right-[210px] top-[150px] hidden size-[120px] md:block xl:left-[740px] xl:right-auto"
             >
               <img
                 src={midPageBanner.smallStarMotif}
