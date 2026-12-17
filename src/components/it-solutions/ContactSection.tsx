@@ -35,6 +35,7 @@ const HELP_OPTIONS = [
   "E-commerce and CMS",
   "Custom software",
   "AI and emerging tech",
+  "Influencer marketing",
   "I'm not sure yet",
 ];
 

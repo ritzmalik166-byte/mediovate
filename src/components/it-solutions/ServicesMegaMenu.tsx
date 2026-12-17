@@ -88,6 +88,19 @@ const COLUMNS: Column[] = [
       "Selenium Automation Testing",
     ],
   },
+  {
+    title: "Influencer marketing",
+    description: "Creator campaigns that put your brand in front of the right audience.",
+    icon: { name: "megaphone", w: 16.5, h: 16.5 },
+    links: [
+      "Influencer Discovery and Outreach",
+      "Instagram Influencer Marketing",
+      "YouTube Influencer Marketing",
+      "LinkedIn Creator Campaigns",
+      "UGC Content Creation",
+      "Campaign Tracking and Reporting",
+    ],
+  },
 ];
 
 export const SERVICES_MENU_ID = "its-services-menu";
