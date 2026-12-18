@@ -34,6 +34,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       "E-commerce and CMS Development",
       "Custom Software Development",
       "Emerging Technologies",
+      "Influencer Marketing",
     ].map((label) => ({ label, href: "#services" })),
   },
   {

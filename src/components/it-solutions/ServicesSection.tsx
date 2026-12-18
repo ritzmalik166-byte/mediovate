@@ -93,6 +93,20 @@ const SERVICES: Service[] = [
     href: "#ai",
     icon: { src: `${ASSETS}/icon-cpu.svg`, width: 23.8333, height: 23.8333 },
   },
+  {
+    number: "06",
+    title: "Influencer marketing",
+    description:
+      "We match your brand with the right creators on Instagram, YouTube and LinkedIn, then run the campaign end to end, from briefs and contracts to content approval and results reporting.",
+    chips: ["Instagram", "YouTube", "Creator campaigns", "UGC content"],
+    linkLabel: "Explore influencer marketing",
+    href: "#services",
+    icon: {
+      src: `${ASSETS}/icon-megaphone.svg`,
+      width: 23.8333,
+      height: 23.8333,
+    },
+  },
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -275,7 +289,7 @@ function ServiceCard({
 }) {
   return (
     <li
-      className={`flex min-w-0 flex-col items-start overflow-hidden rounded-[24px] border border-[#e9e0d5] bg-[#faf6f0] p-6 sm:p-[32px] xl:h-[493px] ${className ?? ""}`}
+      className={`flex min-w-0 flex-col items-start overflow-hidden rounded-[24px] border border-[#e9e0d5] bg-[#faf6f0] p-6 sm:p-[32px] xl:min-h-[400px] ${className ?? ""}`}
     >
       <div className="flex min-h-px w-full flex-1 flex-col items-start gap-[18px]">
         <div className="flex w-full items-center justify-between">
@@ -287,15 +301,15 @@ function ServiceCard({
             {service.number}
           </p>
         </div>
-        <h3 className="w-full font-jakarta text-[22px] font-bold leading-[1.5] tracking-[-0.48px] text-[#1c1714] md:text-[24px] xl:max-w-[300px]">
+        <h3 className="w-full font-jakarta text-[22px] font-bold leading-[1.5] tracking-[-0.48px] text-[#1c1714] md:text-[24px] xl:max-w-[460px]">
           {service.title}
         </h3>
-        <p className="w-full font-inter text-[15px] font-normal leading-[1.6] text-[#5e544c] xl:max-w-[316px]">
+        <p className="w-full font-inter text-[15px] font-normal leading-[1.6] text-[#5e544c] xl:max-w-[460px]">
           {service.description}
         </p>
         <Chips
           items={service.chips}
-          className="xl:max-w-[316px]"
+          className="xl:max-w-[460px]"
           chipClassName="border-[#e9e0d5] bg-white text-[#5e544c]"
         />
         <div className="min-h-px w-full flex-1" />
@@ -349,17 +363,9 @@ export default function ServicesSection() {
                 <FeaturedCard key={service.number} service={service} />
               ))}
             </ul>
-            <ul className="grid grid-cols-1 gap-[20px] md:grid-cols-2 xl:grid-cols-3">
-              {SERVICES.map((service, i) => (
-                <ServiceCard
-                  key={service.number}
-                  service={service}
-                  className={
-                    i === SERVICES.length - 1
-                      ? "md:col-span-2 xl:col-span-1"
-                      : undefined
-                  }
-                />
+            <ul className="grid grid-cols-1 gap-[20px] md:grid-cols-2">
+              {SERVICES.map((service) => (
+                <ServiceCard key={service.number} service={service} />
               ))}
             </ul>
           </div>
