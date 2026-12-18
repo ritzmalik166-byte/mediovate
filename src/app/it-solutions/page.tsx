@@ -3,7 +3,9 @@ import ContactSection from "@/components/it-solutions/ContactSection";
 import EngagementModelsSection from "@/components/it-solutions/EngagementModelsSection";
 import FaqSection from "@/components/it-solutions/FaqSection";
 import HeroSection from "@/components/it-solutions/HeroSection";
+import HeroCarousel from "@/components/it-solutions/HeroCarousel";
 import ItsMotion from "@/components/it-solutions/ItsMotion";
+import InfluencerBannerSection from "@/components/it-solutions/InfluencerBannerSection";
 import IndustriesSection from "@/components/it-solutions/IndustriesSection";
 import PortfolioSection from "@/components/it-solutions/PortfolioSection";
 import ProcessSection from "@/components/it-solutions/ProcessSection";
@@ -22,7 +24,10 @@ export default function ItSolutionsPage() {
       <ItsMotion />
       <SiteHeader />
       <main className="w-full overflow-x-clip">
-        <HeroSection />
+        <HeroCarousel>
+          <HeroSection />
+          <InfluencerBannerSection />
+        </HeroCarousel>
         <TrustStatsSection />
         <ServicesSection />
         <SolutionsSection />

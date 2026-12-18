@@ -100,7 +100,7 @@ const SERVICES: Service[] = [
       "We match your brand with the right creators on Instagram, YouTube and LinkedIn, then run the campaign end to end, from briefs and contracts to content approval and results reporting.",
     chips: ["Instagram", "YouTube", "Creator campaigns", "UGC content"],
     linkLabel: "Explore influencer marketing",
-    href: "#services",
+    href: "#influencer",
     icon: {
       src: `${ASSETS}/icon-megaphone.svg`,
       width: 23.8333,
