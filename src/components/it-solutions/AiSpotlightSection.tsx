@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
@@ -48,7 +49,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 h-[10.8541px] w-[11.4127px] max-w-none"
@@ -81,7 +82,7 @@ function AiVisual() {
         <div className="absolute left-[76px] top-[10px] h-[420px] w-[500px] overflow-hidden rounded-[28px]">
           <Image
             src={`${ASSETS}/ai-visual.png`}
-            alt=""
+            alt={imgLabel(`${ASSETS}/ai-visual.png`)} title={imgLabel(`${ASSETS}/ai-visual.png`)}
             fill
             sizes="500px"
             className="pointer-events-none object-cover"
@@ -103,7 +104,7 @@ function AiVisual() {
               <span className="relative block size-4 overflow-hidden">
                 <Image
                   src={`${ASSETS}/icon-bot.svg`}
-                  alt=""
+                  alt={imgLabel(`${ASSETS}/icon-bot.svg`)} title={imgLabel(`${ASSETS}/icon-bot.svg`)}
                   width={14.6667}
                   height={12}
                   className="absolute left-[0.67px] top-[2px] h-3 w-[14.6667px] max-w-none"
@@ -117,7 +118,7 @@ function AiVisual() {
               <div className="flex items-center gap-[5px]">
                 <Image
                   src={`${ASSETS}/status-dot.svg`}
-                  alt=""
+                  alt={imgLabel(`${ASSETS}/status-dot.svg`)} title={imgLabel(`${ASSETS}/status-dot.svg`)}
                   width={7}
                   height={7}
                   className="its-blink block size-[7px] max-w-none shrink-0"
@@ -154,7 +155,7 @@ function AiVisual() {
           <span className="flex shrink-0 items-start rounded-full bg-[#c49a6c] p-[7px]">
             <Image
               src={`${ASSETS}/icon-phone-call.svg`}
-              alt=""
+              alt={imgLabel(`${ASSETS}/icon-phone-call.svg`)} title={imgLabel(`${ASSETS}/icon-phone-call.svg`)}
               width={16}
               height={16}
               className="block size-4 max-w-none"
@@ -190,7 +191,7 @@ function PillarCard({ pillar }: { pillar: Pillar }) {
         <span className="relative block size-6 overflow-hidden">
           <Image
             src={icon.src}
-            alt=""
+            alt={imgLabel(icon.src)} title={imgLabel(icon.src)}
             width={icon.width}
             height={icon.height}
             className="absolute max-w-none"
@@ -214,7 +215,7 @@ export default function AiSpotlightSection() {
       {/* Glow */}
       <Image
         src={`${ASSETS}/glow.svg`}
-        alt=""
+        alt={imgLabel(`${ASSETS}/glow.svg`)} title={imgLabel(`${ASSETS}/glow.svg`)}
         aria-hidden
         width={900}
         height={900}
@@ -244,14 +245,14 @@ export default function AiSpotlightSection() {
               </p>
 
               <div className="flex w-full flex-col items-stretch gap-[14px] sm:w-auto sm:flex-row sm:flex-wrap sm:items-start">
-                <a
+                <a title="Book an AI consultation"
                   href="#contact"
                   className="inline-flex items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#15110d] outline-none transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
                 >
                   <span>Book an AI consultation</span>
                   <span aria-hidden>→</span>
                 </a>
-                <a
+                <a title="Explore AI services"
                   href="#services"
                   className="inline-flex items-center justify-center rounded-full border border-[#ffffff59] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white outline-none transition-colors hover:border-white hover:bg-[#ffffff1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
                 >

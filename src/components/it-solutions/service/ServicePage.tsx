@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -28,7 +29,7 @@ export function Eyebrow({
 }) {
   return (
     <div className="flex items-center gap-[10px]">
-      <Image src={STAR} alt="" aria-hidden width={11.4} height={10.85} />
+      <Image src={STAR} alt={imgLabel(STAR)} title={imgLabel(STAR)} aria-hidden width={11.4} height={10.85} />
       <p
         className={`font-inter text-[13px] font-semibold uppercase leading-[1.5] tracking-[1.56px] ${
           dark ? "text-[#d9b88e]" : "text-[#8e6339]"
@@ -73,7 +74,7 @@ export function ServiceHero({
                 <li key={crumb.label} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden>/</span>}
                   {crumb.href ? (
-                    <Link href={crumb.href} className="transition-colors hover:text-white">
+                    <Link title={crumb.label} href={crumb.href} className="transition-colors hover:text-white">
                       {crumb.label}
                     </Link>
                   ) : (
@@ -113,13 +114,13 @@ export function ServiceHero({
             </ul>
           )}
           <div className="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-            <a
+            <a title="Get a free consultation"
               href="#contact"
               className="inline-flex min-h-12 items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-7 py-[15px] font-jakarta text-[16px] font-semibold text-[#15110d] transition-colors hover:bg-[#d9b88e]"
             >
               Get a free consultation <span aria-hidden>→</span>
             </a>
-            <Link
+            <Link title="See our work"
               href={`${IT_BASE}#portfolio`}
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#ffffff33] px-7 py-[15px] font-jakarta text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-[#15110d]"
             >
@@ -131,7 +132,7 @@ export function ServiceHero({
           <div className="its-hero-pop relative hidden aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-[#ffffff1f] sm:block sm:aspect-[16/9] lg:aspect-[4/5]">
             <Image
               src={image}
-              alt=""
+              alt={imgLabel(image)} title={imgLabel(image)}
               aria-hidden
               fill
               priority
@@ -207,13 +208,14 @@ export function SubServicesGrid({
             >
               <Link
                 href={serviceHref(category, service)}
+                title={service.name}
                 className="flex h-full flex-col gap-4 p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex rounded-[12px] border border-[#e9e0d5] bg-white p-[10px]">
                     <Image
                       src={`${MENU_ICONS}/${category.menuIcon.name}.svg`}
-                      alt=""
+                      alt={imgLabel(`${MENU_ICONS}/${category.menuIcon.name}.svg`)} title={imgLabel(`${MENU_ICONS}/${category.menuIcon.name}.svg`)}
                       aria-hidden
                       width={category.menuIcon.w}
                       height={category.menuIcon.h}
@@ -338,7 +340,7 @@ export function OtherCategoriesSection({
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {categories.map((category) => (
             <li key={category.slug} className="group rounded-[22px] border border-[#e9e0d5] bg-white transition-colors hover:border-[#c49a6c]">
-              <Link href={categoryHref(category)} className="flex h-full flex-col gap-3 p-6 sm:p-7">
+              <Link href={categoryHref(category)} title={category.title} className="flex h-full flex-col gap-3 p-6 sm:p-7">
                 <h3 className="font-jakarta text-[19px] font-bold text-[#1c1714]">
                   {category.title}
                 </h3>

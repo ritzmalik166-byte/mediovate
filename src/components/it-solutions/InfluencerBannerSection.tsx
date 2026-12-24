@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -29,6 +30,7 @@ export default function InfluencerBannerSection() {
         <Image
           src={`${HOME}/mediovate hero banner.jpg`}
           alt="Creators producing content for a Mediovate influencer marketing campaign"
+          title="Influencer marketing campaign"
           fill
           sizes="100vw"
           className="-z-20 object-cover object-right-bottom opacity-90 [filter:sepia(0.35)_saturate(0.9)]"
@@ -49,7 +51,7 @@ export default function InfluencerBannerSection() {
           <div className="flex items-center gap-[10px]">
             <Image
               src={EYEBROW_STAR}
-              alt=""
+              alt={imgLabel(EYEBROW_STAR)} title={imgLabel(EYEBROW_STAR)}
               aria-hidden
               width={11.4127}
               height={10.8541}
@@ -75,7 +77,7 @@ export default function InfluencerBannerSection() {
             {/* Original hero headline graphic, recoloured to gold */}
             <Image
               src={`${HOME}/influencer_marketing_2.png`}
-              alt=""
+              alt={imgLabel(`${HOME}/influencer_marketing_2.png`)} title={imgLabel(`${HOME}/influencer_marketing_2.png`)}
               aria-hidden
               width={535}
               height={167}
@@ -101,14 +103,14 @@ export default function InfluencerBannerSection() {
           </ul>
 
           <div className="flex w-full flex-col gap-[14px] sm:w-auto sm:flex-row">
-            <Link
-              href="/"
+            <Link title="Explore influencer marketing"
+              href="/influencer-marketing"
               className="inline-flex items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#15110d] outline-none transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
             >
               <span>Explore influencer marketing</span>
               <span aria-hidden>→</span>
             </Link>
-            <a
+            <a title="Plan a creator campaign"
               href="#contact"
               className="inline-flex items-center justify-center rounded-full border border-[#ffffff59] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white outline-none transition-colors hover:border-white hover:bg-[#ffffff1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
             >

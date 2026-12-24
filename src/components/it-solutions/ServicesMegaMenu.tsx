@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -76,7 +77,7 @@ export default function ServicesMegaMenu({
                       <span className="flex size-[18px] items-center justify-center">
                         <Image
                           src={`${ASSETS}/${column.menuIcon.name}.svg`}
-                          alt=""
+                          alt={imgLabel(`${ASSETS}/${column.menuIcon.name}.svg`)} title={imgLabel(`${ASSETS}/${column.menuIcon.name}.svg`)}
                           aria-hidden
                           width={column.menuIcon.w}
                           height={column.menuIcon.h}
@@ -85,7 +86,7 @@ export default function ServicesMegaMenu({
                         />
                       </span>
                     </span>
-                    <Link
+                    <Link title={column.title}
                       href={categoryHref(column)}
                       onClick={onClose}
                       className="min-w-0 flex-1 rounded-sm font-jakarta text-[14px] leading-[1.5] font-bold tracking-[-0.075px] text-[#1c1714] hover:text-[#8e6339] focus-visible:outline-2 focus-visible:outline-[#c49a6c] xl:text-[15px]"
@@ -100,7 +101,7 @@ export default function ServicesMegaMenu({
                   <ul className="flex w-full flex-col items-start gap-[14px]">
                     {column.services.map((link) => (
                       <li key={link.slug} className="w-full">
-                        <Link
+                        <Link title={link.name}
                           href={serviceHref(column, link)}
                           onClick={onClose}
                           className="block w-full rounded-sm font-inter text-[13px] leading-[1.5] text-[#3d342e] transition-colors duration-150 hover:font-semibold hover:text-[#8e6339] focus-visible:font-semibold focus-visible:text-[#8e6339] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c49a6c] xl:text-[13.5px]"
@@ -119,7 +120,7 @@ export default function ServicesMegaMenu({
                 <span className="flex size-[20px] shrink-0 items-center justify-center">
                   <Image
                     src={`${ASSETS}/headset.svg`}
-                    alt=""
+                    alt={imgLabel(`${ASSETS}/headset.svg`)} title={imgLabel(`${ASSETS}/headset.svg`)}
                     aria-hidden
                     width={16.6667}
                     height={18.3333}
@@ -132,8 +133,8 @@ export default function ServicesMegaMenu({
                   decide.
                 </p>
               </div>
-              <Link
-                href="/it-solutions#contact"
+              <Link title="Talk to an expert"
+                href="/#contact"
                 onClick={onClose}
                 className="group/cta flex shrink-0 items-center gap-[10px] rounded-full bg-[#c49a6c] px-[20px] py-[12px] font-jakarta text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >

@@ -1,4 +1,6 @@
-import { IT_SERVICE_CATEGORIES, categoryHref } from "@/data/itServices";
+import { imgLabel } from "@/lib/imgLabel";
+import { SERVICES_BASE } from "@/data/itServices";
+import { footer, services } from "@/data/itLanding";
 import Image from "next/image";
 import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
@@ -15,24 +17,17 @@ const SOCIAL_LINKS = [
   { label: "Reviews", icon: "star.svg", href: "#" },
 ];
 
-/*
- * Contact column. The design only carries bracketed placeholders, so `href`
- * is empty for now: fill in e.g. "mailto:hello@example.com" /
- * "tel:+911234567890" together with the real label and the item becomes a
- * link. Items with an empty `href` render as plain text.
- */
 const CONTACT_ITEMS: FooterLink[] = [
-  { label: "[Email]", href: "" },
-  { label: "[Phone]", href: "" },
-  { label: "[Office address]", href: "" },
+  { label: "info@mediovate.in", href: "mailto:info@mediovate.in" },
+  { label: "+91 8920024793", href: "tel:+918920024793" },
 ];
 
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
-    title: "Services",
-    links: IT_SERVICE_CATEGORIES.map((category) => ({
-      label: category.title,
-      href: categoryHref(category),
+    title: "Our Services",
+    links: services.items.map((category) => ({
+      label: category.short,
+      href: SERVICES_BASE + "/" + category.slug,
     })),
   },
   {
@@ -44,7 +39,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       "Business Process Automation",
       "Custom Software Solutions",
       "SaaS Solutions",
-    ].map((label) => ({ label, href: "/it-solutions#solutions" })),
+    ].map((label) => ({ label, href: "/#solutions" })),
   },
   {
     title: "Industries",
@@ -56,22 +51,19 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       "Finance and Banking",
       "Travel and Hospitality",
       "Manufacturing",
-    ].map((label) => ({ label, href: "/it-solutions#industries" })),
+    ].map((label) => ({ label, href: "/#industries" })),
   },
   {
-    title: "Company",
+    title: "Quick Links",
     links: [
-      { label: "About Us", href: "/it-solutions#why-mediovate" },
-      { label: "Our Development Process", href: "/it-solutions#process" },
-      { label: "Portfolio", href: "/it-solutions#portfolio" },
-      { label: "Case Studies", href: "/it-solutions#portfolio" },
-      { label: "Technology Stack", href: "/it-solutions#technology" },
-      { label: "[Careers]", href: "#" },
-      { label: "[Blog]", href: "#" },
+      { label: "Home", href: "/" },
+      { label: "About Us", href: "/#about-mediovate" },
+      { label: "Our Services", href: "/#services" },
+      { label: "Our Portfolio", href: "/#portfolio" },
       { label: "Contact Us", href: "#contact" },
     ],
   },
-  { title: "Contact", links: CONTACT_ITEMS },
+  { title: "Contact Information", links: CONTACT_ITEMS },
 ];
 
 const LEGAL_LINKS: FooterLink[] = [
@@ -94,26 +86,26 @@ export default function SiteFooter() {
               <Image
                 src={`${ASSETS}/mediovate-logo.svg`}
                 alt="Mediovate"
+                title="Mediovate"
                 width={180}
                 height={30}
                 className="block h-[29.83px] w-[180px] max-w-none"
               />
               <p className="w-full max-w-[400px] font-inter text-[15px] font-normal leading-[1.65] text-[#a8998b]">
-                Mediovate is a custom software development company that builds
-                websites, web applications, mobile apps and enterprise software
-                for businesses of every size.
+                {footer}
               </p>
               <ul className="flex flex-wrap items-start gap-[10px]">
                 {SOCIAL_LINKS.map((social) => (
                   <li key={social.label}>
                     <Link
                       href={social.href}
+                      title={social.label}
                       aria-label={social.label}
                       className="flex size-[44px] items-center justify-center rounded-[999px] border border-[#ffffff24] transition-colors hover:border-[#c49a6c] hover:bg-[#ffffff14] focus-visible:border-[#c49a6c] focus-visible:bg-[#ffffff14] focus-visible:outline-none md:size-[40px]"
                     >
                       <Image
                         src={`${ASSETS}/${social.icon}`}
-                        alt=""
+                        alt={imgLabel(`${ASSETS}/${social.icon}`)} title={imgLabel(`${ASSETS}/${social.icon}`)}
                         aria-hidden
                         width={18}
                         height={18}
@@ -142,7 +134,7 @@ export default function SiteFooter() {
           >
             {COLUMNS.map((column) => (
               <div
-                key={column.title}
+                key={column.title} id={column.title === "Contact Information" ? "contact-information" : undefined}
                 className="flex min-w-0 flex-col items-start"
               >
                 <h3 className="mb-[2.5px] font-inter text-[13px] font-semibold uppercase leading-[1.5] tracking-[1.3px] text-[#d9b88e] md:mb-[14px]">
@@ -152,7 +144,7 @@ export default function SiteFooter() {
                   {column.links.map((link) => (
                     <li key={link.label} className="w-full">
                       {link.href ? (
-                        <Link
+                        <Link title={link.label}
                           href={link.href}
                           className={`${columnItemClassName} break-words transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-none`}
                         >
@@ -176,7 +168,7 @@ export default function SiteFooter() {
             <ul className="flex flex-wrap items-start gap-x-[24px]">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
+                  <Link title={link.label}
                     href={link.href}
                     className="flex min-h-[44px] items-center transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-none sm:min-h-0"
                   >

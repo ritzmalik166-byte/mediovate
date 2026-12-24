@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/engagement";
@@ -62,7 +63,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 max-w-none"
@@ -87,7 +88,7 @@ function ModelCard({ model }: { model: Model }) {
       {dark ? (
         <Image
           src={`${ASSETS}/star-motif.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/star-motif.svg`)} title={imgLabel(`${ASSETS}/star-motif.svg`)}
           aria-hidden
           width={216.593}
           height={207.014}
@@ -104,7 +105,7 @@ function ModelCard({ model }: { model: Model }) {
         <span className="relative block size-[26px] overflow-hidden">
           <Image
             src={model.icon.src}
-            alt=""
+            alt={imgLabel(model.icon.src)} title={imgLabel(model.icon.src)}
             width={model.icon.width}
             height={model.icon.height}
             className={`absolute max-w-none ${model.icon.position}`}
@@ -180,7 +181,7 @@ export default function EngagementModelsSection() {
           </ul>
 
           <div className="flex justify-center">
-            <a
+            <a title="Discuss your requirements"
               href="#contact"
               className="inline-flex min-h-11 items-center gap-[10px] rounded-full bg-[#8e6339] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white transition-colors hover:bg-[#15110d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
             >

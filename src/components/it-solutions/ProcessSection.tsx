@@ -1,3 +1,6 @@
+import { process } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/process";
@@ -11,39 +14,33 @@ type Step = {
 const STEPS: Step[] = [
   {
     number: "01",
-    title: "Discovery and consultation",
-    description:
-      "We learn about your business, your users and your goals, then agree on the project scope and how success will be measured.",
+    title: process.items[0].title,
+    description: process.items[0].body,
   },
   {
     number: "02",
-    title: "Planning and estimation",
-    description:
-      "You receive a project plan that covers features, technology choices, the timeline and the full cost.",
+    title: process.items[1].title,
+    description: process.items[1].body,
   },
   {
     number: "03",
-    title: "UI/UX design",
-    description:
-      "Our designers create wireframes and visual designs, and you approve them before any development begins.",
+    title: process.items[2].title,
+    description: process.items[2].body,
   },
   {
     number: "04",
-    title: "Development",
-    description:
-      "Developers build the product in two-week sprints and share working versions with you for feedback.",
+    title: process.items[3].title,
+    description: process.items[3].body,
   },
   {
     number: "05",
-    title: "Testing and quality assurance",
-    description:
-      "Manual and automated tests check performance, security and usability across devices and browsers.",
+    title: process.items[4].title,
+    description: process.items[4].body,
   },
   {
     number: "06",
-    title: "Launch and support",
-    description:
-      "We deploy your product, monitor it closely after release and handle updates as your business grows.",
+    title: process.items[5].title,
+    description: process.items[5].body,
   },
 ];
 
@@ -53,7 +50,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 block h-[10.85px] w-[11.41px] max-w-none"
@@ -76,7 +73,7 @@ export default function ProcessSection() {
         {/* Glow ellipse */}
         <Image
           src={`${ASSETS}/glow-ellipse.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/glow-ellipse.svg`)} title={imgLabel(`${ASSETS}/glow-ellipse.svg`)}
           aria-hidden
           width={1000}
           height={700}
@@ -87,21 +84,17 @@ export default function ProcessSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="flex w-full flex-col gap-5 lg:max-w-[640px]">
-              <Eyebrow>Our process</Eyebrow>
+              <Eyebrow>{process.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-0.85px] text-white md:text-[44px] md:tracking-[-1.1px] xl:text-[52px] xl:tracking-[-1.3px]">
-                How we take your project from{" "}
-                <span className="font-instrument text-[40px] font-normal italic text-[#d9b88e] md:text-[52px] xl:text-[62px]">
-                  idea to launch
-                </span>
+                <AccentTitle title={process.title} accent="Idea to Launch" className="font-instrument text-[40px] font-normal italic text-[#d9b88e] md:text-[52px] xl:text-[62px]" />
               </h2>
             </div>
             <div className="flex w-full flex-col items-start gap-6 lg:w-[340px] lg:shrink-0 xl:w-[420px]">
               <p className="font-inter text-[16px] font-normal leading-[1.6] text-[#a8998b] xl:text-[17px]">
-                A clear six-step process keeps every project predictable, from
-                the first call to long-term support.
+                {process.intro.join(" ")}
               </p>
-              <a
-                href="#process"
+              <a title="See our development process"
+                href="#process-steps"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#ffffff59] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white transition-colors hover:border-[#c49a6c] hover:bg-[#c49a6c] hover:text-[#15110d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
               >
                 <span>See our development process</span>
@@ -118,7 +111,7 @@ export default function ProcessSection() {
               className="absolute left-0 top-[31px] hidden h-[2px] w-full bg-gradient-to-r from-[#c49a6ce6] to-[#c49a6c26] lg:block"
               aria-hidden
             />
-            <ol className="relative flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-4 xl:gap-5">
+            <ol id="process-steps" className="relative flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-4 xl:gap-5">
               {STEPS.map((step, index) => {
                 const isFirst = index === 0;
                 const isLast = index === STEPS.length - 1;

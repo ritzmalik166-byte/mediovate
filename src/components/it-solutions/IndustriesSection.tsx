@@ -1,3 +1,6 @@
+import { industries } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/industries";
@@ -21,9 +24,8 @@ type Industry = {
 
 const ROW_ONE: Industry[] = [
   {
-    title: "Healthcare",
-    description:
-      "Patient-facing apps and clinic software that keep sensitive health data secure.",
+    title: industries.items[0].title,
+    description: industries.items[0].body,
     examples:
       "Telemedicine apps · Appointment booking · Patient portals · Clinic management",
     image: `${ASSETS}/healthcare.png`,
@@ -36,9 +38,8 @@ const ROW_ONE: Industry[] = [
     },
   },
   {
-    title: "Education",
-    description:
-      "Learning platforms that keep students engaged and reduce admin work for teachers.",
+    title: industries.items[1].title,
+    description: industries.items[1].body,
     examples: "LMS · Online courses · Exam and assessment tools",
     image: `${ASSETS}/education.png`,
     icon: {
@@ -50,9 +51,8 @@ const ROW_ONE: Industry[] = [
     },
   },
   {
-    title: "Real estate",
-    description:
-      "Property platforms that turn online browsing into site visits and bookings.",
+    title: industries.items[2].title,
+    description: industries.items[2].body,
     examples: "Listing portals · Broker CRMs · Property management",
     image: `${ASSETS}/real-estate.png`,
     icon: {
@@ -67,9 +67,8 @@ const ROW_ONE: Industry[] = [
 
 const ROW_TWO: Industry[] = [
   {
-    title: "E-commerce and retail",
-    description:
-      "Online stores and retail systems that keep inventory, orders and customers in sync.",
+    title: industries.items[3].title,
+    description: industries.items[3].body,
     examples: "Storefronts · Marketplaces · POS and inventory",
     image: `${ASSETS}/ecommerce-retail.png`,
     icon: {
@@ -81,9 +80,8 @@ const ROW_TWO: Industry[] = [
     },
   },
   {
-    title: "Finance and banking",
-    description:
-      "Financial apps with security, compliance and audit trails built in from the start.",
+    title: industries.items[4].title,
+    description: industries.items[4].body,
     examples: "Payment apps · Loan management · Fraud detection",
     image: `${ASSETS}/finance-banking.png`,
     icon: {
@@ -95,9 +93,8 @@ const ROW_TWO: Industry[] = [
     },
   },
   {
-    title: "Travel and hospitality",
-    description:
-      "Booking and guest experience software that works across devices and time zones.",
+    title: industries.items[5].title,
+    description: industries.items[5].body,
     examples: "Booking engines · Hotel management · Itinerary apps",
     image: `${ASSETS}/travel-hospitality.png`,
     icon: {
@@ -109,9 +106,8 @@ const ROW_TWO: Industry[] = [
     },
   },
   {
-    title: "Manufacturing",
-    description:
-      "Systems that connect the shop floor, inventory and management reporting.",
+    title: industries.items[6].title,
+    description: industries.items[6].body,
     examples: "ERP · Inventory tracking · Production planning",
     image: `${ASSETS}/manufacturing.png`,
     icon: {
@@ -130,7 +126,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 h-[10.8541px] w-[11.4127px] max-w-none"
@@ -165,7 +161,7 @@ function IndustryTile({
       >
         <Image
           src={industry.image}
-          alt=""
+          alt={imgLabel(industry.image)} title={imgLabel(industry.image)}
           fill
           sizes={sizes}
           className="rounded-[24px] object-cover"
@@ -180,7 +176,7 @@ function IndustryTile({
         <span className="relative block size-5 shrink-0 overflow-hidden">
           <Image
             src={icon.src}
-            alt=""
+            alt={imgLabel(icon.src)} title={imgLabel(icon.src)}
             width={icon.width}
             height={icon.height}
             className="absolute max-w-none"
@@ -209,7 +205,7 @@ function IndustryTile({
       <p className="relative w-full font-inter text-[12px] font-medium leading-[1.5] text-[#d9b88e]">
         {industry.examples}
       </p>
-      <a
+      <a title="Know more"
         href="#contact"
         aria-label={`Know more about ${industry.title}`}
         className="relative -mb-3 flex min-h-[44px] items-center gap-2 rounded-[6px] pt-[6px] font-jakarta text-[14px] font-semibold leading-[1.5] text-white transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e] xl:mb-0 xl:min-h-0"
@@ -229,22 +225,16 @@ export default function IndustriesSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="flex w-full max-w-[640px] flex-col items-start gap-5">
-              <Eyebrow>Industries</Eyebrow>
+              <Eyebrow>{industries.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-0.85px] text-[#1c1714] md:text-[44px] md:tracking-[-1.1px] xl:text-[52px] xl:tracking-[-1.3px]">
-                Software built for the way{" "}
-                <span className="font-instrument text-[40px] font-normal italic leading-[1.08] text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  your industry
-                </span>{" "}
-                works
+                <AccentTitle title={industries.title} accent="Different Industries" className="font-instrument text-[40px] font-normal italic leading-[1.08] text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
             </div>
             <div className="flex w-full max-w-[560px] flex-col items-start gap-6 lg:w-[420px] lg:max-w-none lg:shrink-0">
               <p className="font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] xl:text-[17px]">
-                Every industry has its own rules, users and data. We bring that
-                understanding into the first planning call, so your product
-                fits from day one.
+                {industries.intro.join(" ")}
               </p>
-              <a
+              <a title="View all industries"
                 href="#contact"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:bg-[#1c1714] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
               >

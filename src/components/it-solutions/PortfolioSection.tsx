@@ -1,6 +1,9 @@
 "use client";
 
+import { portfolio } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
 import { useState } from "react";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/portfolio";
@@ -22,48 +25,30 @@ type Project = {
   image: string;
   title: string;
   description: string;
-  results: { value: string; label: string }[];
   tech: string[];
 };
 
-const RESULTS = [
-  { value: "[40%]", label: "[faster order processing]" },
-  { value: "[50k+]", label: "[app downloads]" },
-];
-const TECH = ["[React]", "[Node.js]", "[AWS]"];
-const DESCRIPTION =
-  "We built a [type of product] for a [industry] company that needed to [business problem].";
-
 const PROJECTS: Project[] = [
   {
-    id: "project-1",
-    category: "web",
-    tag: "[Industry] · Web app",
-    image: `${ASSETS}/project-web-app.png`,
-    title: "[Project or client name]",
-    description: DESCRIPTION,
-    results: RESULTS,
-    tech: TECH,
+    id: "web", category: "web", tag: "Web app · Concept",
+    image: ASSETS + "/project-web-app.png",
+    title: "Business web application",
+    description: "An example of how a web application can bring customer information and daily tasks into one place.",
+    tech: ["ReactJS", "Node.js", "MySQL"],
   },
   {
-    id: "project-2",
-    category: "mobile",
-    tag: "[Industry] · Mobile app",
-    image: `${ASSETS}/project-mobile-app.png`,
-    title: "[Project or client name]",
-    description: DESCRIPTION,
-    results: RESULTS,
-    tech: TECH,
+    id: "mobile", category: "mobile", tag: "Mobile app · Concept",
+    image: ASSETS + "/project-mobile-app.png",
+    title: "Mobile application",
+    description: "A mobile interface concept for accessing services and managing activity on the go.",
+    tech: ["Flutter", "Android", "iOS"],
   },
   {
-    id: "project-3",
-    category: "custom",
-    tag: "[Industry] · Custom software",
-    image: `${ASSETS}/project-custom-software.png`,
-    title: "[Project or client name]",
-    description: DESCRIPTION,
-    results: RESULTS,
-    tech: TECH,
+    id: "custom", category: "custom", tag: "Custom software · Concept",
+    image: ASSETS + "/project-custom-software.png",
+    title: "Operations dashboard",
+    description: "A dashboard concept that gives teams a shared view of workflows and business performance.",
+    tech: ["Python", "ReactJS", "AWS"],
   },
 ];
 
@@ -73,7 +58,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 h-[10.8541px] w-[11.4127px] max-w-none"
@@ -92,7 +77,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="relative flex h-[220px] w-full shrink-0 flex-col items-start overflow-hidden p-5 sm:h-[250px]">
         <Image
           src={project.image}
-          alt=""
+          alt={imgLabel(project.image)} title={imgLabel(project.image)}
           aria-hidden
           fill
           sizes="(min-width: 1280px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
@@ -111,22 +96,6 @@ function ProjectCard({ project }: { project: Project }) {
           {project.description}
         </p>
 
-        <ul className="flex w-full items-start gap-[10px]">
-          {project.results.map((result) => (
-            <li
-              key={result.value}
-              className="flex min-w-0 flex-1 flex-col items-start gap-[2px] rounded-[14px] bg-[#f3e9dd] px-[14px] py-3 leading-[1.5]"
-            >
-              <span className="font-jakarta text-[22px] font-bold tracking-[-0.22px] text-[#8e6339]">
-                {result.value}
-              </span>
-              <span className="w-full max-w-[120px] font-inter text-[12px] font-normal text-[#5e544c]">
-                {result.label}
-              </span>
-            </li>
-          ))}
-        </ul>
-
         <ul className="flex flex-wrap items-start gap-[6px]">
           {project.tech.map((chip) => (
             <li
@@ -140,11 +109,11 @@ function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-auto h-px w-full shrink-0 bg-[#e9e0d5]" aria-hidden />
 
-        <a
+        <a title="Discuss a similar project"
           href="#contact"
           className="-my-[11px] flex min-h-[44px] items-center gap-2 rounded-[6px] font-jakarta text-[15px] font-semibold leading-[1.5] text-[#8e6339] transition-colors hover:text-[#1c1714] focus-visible:text-[#1c1714] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
         >
-          <span>View case study</span>
+          <span>Discuss a similar project</span>
           <span aria-hidden>→</span>
         </a>
       </div>
@@ -167,17 +136,12 @@ export default function PortfolioSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
             <div className="flex w-full max-w-[600px] flex-col items-start gap-5">
-              <Eyebrow>Portfolio</Eyebrow>
+              <Eyebrow>{portfolio.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-0.85px] text-[#1c1714] md:text-[44px] md:tracking-[-1.1px] xl:text-[52px] xl:tracking-[-1.3px]">
-                Work{" "}
-                <span className="font-instrument text-[40px] font-normal italic leading-[1.08] text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  we&apos;re proud
-                </span>{" "}
-                to show
+                <AccentTitle title={portfolio.title} accent="Digital Projects" className="font-instrument text-[40px] font-normal italic leading-[1.08] text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
               <p className="w-full max-w-[520px] font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] xl:text-[17px]">
-                A selection of websites, mobile apps and business software we
-                have designed and built for clients across industries.
+                {portfolio.intro.join(" ")}
               </p>
             </div>
 
@@ -228,11 +192,11 @@ export default function PortfolioSection() {
 
           {/* Section CTA */}
           <div className="flex w-full items-start justify-center">
-            <a
-              href="#contact"
+            <a title={portfolio.cta}
+              href="#portfolio-projects"
               className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:bg-[#1c1714] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
             >
-              <span>View full portfolio</span>
+              <span>{portfolio.cta}</span>
               <span aria-hidden>→</span>
             </a>
           </div>
@@ -247,7 +211,7 @@ export default function PortfolioSection() {
                 <div className="relative size-[360px]">
                   <Image
                     src={`${ASSETS}/star-motif-large.svg`}
-                    alt=""
+                    alt={imgLabel(`${ASSETS}/star-motif-large.svg`)} title={imgLabel(`${ASSETS}/star-motif-large.svg`)}
                     width={299.898}
                     height={286.635}
                     className="absolute left-[30.06px] top-[23.11px] h-[286.635px] w-[299.898px] max-w-none"
@@ -261,7 +225,7 @@ export default function PortfolioSection() {
             >
               <Image
                 src={`${ASSETS}/star-motif-small.svg`}
-                alt=""
+                alt={imgLabel(`${ASSETS}/star-motif-small.svg`)} title={imgLabel(`${ASSETS}/star-motif-small.svg`)}
                 width={99.9659}
                 height={95.545}
                 className="absolute left-[10.02px] top-[7.7px] h-[95.545px] w-[99.9659px] max-w-none"
@@ -277,7 +241,7 @@ export default function PortfolioSection() {
                 suggested approach, a timeline and a cost estimate.
               </p>
             </div>
-            <a
+            <a title="Get a free project estimate"
               href="#contact"
               className="relative inline-flex shrink-0 items-center gap-[10px] rounded-full bg-[#15110d] px-6 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white transition-colors hover:bg-[#3a2c20] focus-visible:bg-[#3a2c20] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-7"
             >

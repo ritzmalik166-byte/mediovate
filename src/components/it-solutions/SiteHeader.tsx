@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -192,13 +193,15 @@ export default function SiteHeader() {
     >
       <div className={`${CONTAINER} relative flex items-center justify-between`}>
         <Link
-          href="/it-solutions#top"
+          href="/#top"
+          title="Mediovate IT Solutions home"
           className="relative block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c49a6c]"
           onClick={() => setMenuOpen(false)}
         >
           <Image
             src={`${ASSETS}/mediovate-logo.svg`}
             alt="Mediovate"
+            title="Mediovate"
             width={168}
             height={28}
             priority
@@ -218,10 +221,10 @@ export default function SiteHeader() {
               ? `${MENU_ASSETS}/chevron-up.svg`
               : `${ASSETS}/${active ? "chevron-down-active" : "chevron-down"}.svg`;
             return (
-              <Link
+              <Link title={item.label}
                 key={item.id}
                 ref={isMega ? triggerRef : undefined}
-                href={`/it-solutions#${item.id}`}
+                href={`/#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 {...(isMega
                   ? {
@@ -246,7 +249,7 @@ export default function SiteHeader() {
                 {item.label}
                 <Image
                   src={chevron}
-                  alt=""
+                  alt={imgLabel(chevron)} title={imgLabel(chevron)}
                   aria-hidden
                   width={14}
                   height={14}
@@ -258,7 +261,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
+          <Link title="Get a free consultation"
             href="#contact"
             className="hidden rounded-full bg-[#c49a6c] px-[20px] py-[12px] font-jakarta text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:block"
           >
@@ -311,9 +314,9 @@ export default function SiteHeader() {
           className={`${CONTAINER} flex max-h-[calc(100dvh-72px)] flex-col gap-1 overflow-y-auto pt-4 pb-6`}
         >
           {NAV_ITEMS.map((item) => (
-            <Link
+            <Link title={item.label}
               key={item.id}
-              href={`/it-solutions#${item.id}`}
+              href={`/#${item.id}`}
               onClick={() => setMenuOpen(false)}
               className="flex min-h-12 items-center rounded-[12px] px-4 font-inter text-[16px] leading-[1.5] font-medium text-[#d8cec4] transition-colors hover:bg-[#ffffff1a] hover:text-white"
             >
@@ -326,7 +329,7 @@ export default function SiteHeader() {
           <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
             {IT_SERVICE_CATEGORIES.map((category) => (
               <li key={category.slug}>
-                <Link
+                <Link title={category.title}
                   href={categoryHref(category)}
                   onClick={() => setMenuOpen(false)}
                   className="flex min-h-11 items-center rounded-[12px] px-4 font-inter text-[15px] leading-[1.4] text-[#d8cec4] transition-colors hover:bg-[#ffffff1a] hover:text-white"
@@ -336,7 +339,7 @@ export default function SiteHeader() {
               </li>
             ))}
           </ul>
-          <Link
+          <Link title="Get a free consultation"
             href="#contact"
             onClick={() => setMenuOpen(false)}
             className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-[#c49a6c] px-[20px] font-jakarta text-[15px] leading-[1.5] font-semibold text-[#15110d] transition-colors hover:bg-[#d9b88e]"

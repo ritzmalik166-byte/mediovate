@@ -1,3 +1,6 @@
+import { why } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/why";
@@ -10,21 +13,18 @@ type Reason = {
 
 const REASONS: Reason[] = [
   {
-    title: "Built around your business",
-    description:
-      "We start with your goals, users and processes before we suggest any technology.",
+    title: why.items[0].title,
+    description: why.items[0].body,
     icon: { src: `${ASSETS}/icon-target.svg`, width: 20.1667, height: 20.1667 },
   },
   {
-    title: "Transparent pricing and timelines",
-    description:
-      "You get a detailed estimate up front and regular progress updates, with no surprise invoices along the way.",
+    title: why.items[1].title,
+    description: why.items[1].body,
     icon: { src: `${ASSETS}/icon-receipt-text.svg`, width: 22, height: 22 },
   },
   {
-    title: "One complete team",
-    description:
-      "Designers, developers, testers and project managers work on your product together as a single team.",
+    title: why.items[2].title,
+    description: why.items[2].body,
     icon: {
       src: `${ASSETS}/icon-users-round.svg`,
       width: 20.1667,
@@ -32,9 +32,8 @@ const REASONS: Reason[] = [
     },
   },
   {
-    title: "Agile delivery",
-    description:
-      "We ship work in short sprints, so you can review progress and adjust priorities every two weeks.",
+    title: why.items[3].title,
+    description: why.items[3].body,
     icon: {
       src: `${ASSETS}/icon-iteration-cw.svg`,
       width: 16.5,
@@ -42,9 +41,8 @@ const REASONS: Reason[] = [
     },
   },
   {
-    title: "Quality and security as standard",
-    description:
-      "Code reviews, automated testing and secure coding practices are part of every project we deliver.",
+    title: why.items[4].title,
+    description: why.items[4].body,
     icon: {
       src: `${ASSETS}/icon-shield-check.svg`,
       width: 16.5,
@@ -52,9 +50,8 @@ const REASONS: Reason[] = [
     },
   },
   {
-    title: "Support after launch",
-    description:
-      "Our team stays with you for maintenance, updates and new features once your product is live.",
+    title: why.items[5].title,
+    description: why.items[5].body,
     icon: {
       src: `${ASSETS}/icon-life-buoy.svg`,
       width: 20.1667,
@@ -71,7 +68,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 block h-[10.85px] w-[11.41px] max-w-none"
@@ -94,7 +91,7 @@ function ReasonCard({ reason }: { reason: Reason }) {
         <span className="flex size-[22px] items-center justify-center overflow-hidden">
           <Image
             src={reason.icon.src}
-            alt=""
+            alt={imgLabel(reason.icon.src)} title={imgLabel(reason.icon.src)}
             width={reason.icon.width}
             height={reason.icon.height}
             className="block max-w-none shrink-0"
@@ -122,23 +119,17 @@ export default function WhyMediovateSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="flex w-full flex-col gap-5 lg:max-w-[600px]">
-              <Eyebrow>Why Mediovate</Eyebrow>
+              <Eyebrow>{why.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-0.85px] text-[#1c1714] md:text-[44px] md:tracking-[-1.1px] xl:text-[52px] xl:tracking-[-1.3px]">
-                Why businesses{" "}
-                <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  choose
-                </span>{" "}
-                Mediovate
+                <AccentTitle title={why.title} accent="Understands" className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
             </div>
             <div className="flex w-full flex-col items-start gap-6 lg:w-[360px] lg:shrink-0 xl:w-[440px]">
               <p className="font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] xl:text-[17px]">
-                We pair technical depth with clear communication, so you always
-                know what is being built, when it will be ready and what it will
-                cost.
+                {why.intro.join(" ")}
               </p>
-              <a
-                href="#why-mediovate"
+              <a title="Learn more about us"
+                href="#about-mediovate"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
               >
                 <span>Learn more about us</span>

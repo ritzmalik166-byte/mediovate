@@ -29,8 +29,8 @@ export type ItServiceCategory = {
   services: ItSubService[];
 };
 
-export const IT_BASE = "/it-solutions";
-export const SERVICES_BASE = `${IT_BASE}/services`;
+export const IT_BASE = "/";
+export const SERVICES_BASE = "/it-solutions/services";
 
 const SERVICE_IMG = "/assets/it-solutions/services";
 

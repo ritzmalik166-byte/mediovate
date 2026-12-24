@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import {
   useEffect,
@@ -49,7 +50,8 @@ const BUDGET_OPTIONS = [
   "Not sure yet",
 ];
 
-const BUDGET_PLACEHOLDER = "[Budget ranges in the currency Mediovate quotes in]";
+const BUDGET_PLACEHOLDER =
+  "[Budget ranges in the currency Mediovate quotes in]";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -153,7 +155,7 @@ function ContactRow({
           {title}
         </span>
         {href ? (
-          <a
+          <a title={label}
             href={href}
             className="break-words font-inter text-[15px] font-semibold text-white transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-none"
           >
@@ -170,10 +172,12 @@ function ContactRow({
 }
 
 function BudgetDropdown({
+  placeholder = BUDGET_PLACEHOLDER,
   labelId,
   value,
   onChange,
 }: {
+  placeholder?: string;
   labelId: string;
   value: string;
   onChange: (value: string) => void;
@@ -302,7 +306,7 @@ function BudgetDropdown({
             value ? "text-[#1c1714]" : "text-[#9c9087]"
           }`}
         >
-          {value || BUDGET_PLACEHOLDER}
+          {value || placeholder}
         </span>
         <span aria-hidden="true" className="shrink-0 text-[#8a7e73]">
           ⌄
@@ -347,7 +351,13 @@ function BudgetDropdown({
   );
 }
 
-export default function ContactSection() {
+export default function ContactSection({
+  children,
+  serviceOptions = HELP_OPTIONS,
+}: {
+  children?: ReactNode;
+  serviceOptions?: string[];
+} = {}) {
   const [form, setForm] = useState<FormState>(initialFormState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<
@@ -421,14 +431,11 @@ export default function ContactSection() {
   };
 
   return (
-    <section
-      id="contact"
-      className="relative overflow-hidden bg-[#15110d]"
-    >
+    <section id="contact" className="relative overflow-hidden bg-[#15110d]">
       {/* Glow ellipse: 1000px circle at (-350, -250) of the 1440 frame */}
       <Image
         src={`${ASSETS}/glow-ellipse.svg`}
-        alt=""
+        alt={imgLabel(`${ASSETS}/glow-ellipse.svg`)} title={imgLabel(`${ASSETS}/glow-ellipse.svg`)}
         aria-hidden
         width={1000}
         height={1000}
@@ -442,7 +449,7 @@ export default function ContactSection() {
         <div className="absolute inset-[6.42%_8.35%_13.96%_8.35%]">
           <Image
             src={`${ASSETS}/star-motif.svg`}
-            alt=""
+            alt={imgLabel(`${ASSETS}/star-motif.svg`)} title={imgLabel(`${ASSETS}/star-motif.svg`)}
             width={433}
             height={414}
             className="block h-[414.03px] w-[433.19px] max-w-none"
@@ -454,139 +461,144 @@ export default function ContactSection() {
         <div className="relative flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-[72px] xl:py-[120px]">
           {/* Left column */}
           <div className="flex w-full flex-col items-start gap-6 lg:w-[42%] lg:shrink-0 xl:w-[500px] xl:gap-[28px]">
-            <div className="flex items-center gap-[10px]">
-              <span className="relative size-[12px] shrink-0">
-                <span className="absolute inset-[0_2.45%_9.55%_2.45%]">
-                  <Image
-                    src={`${ASSETS}/eyebrow-star.svg`}
-                    alt=""
-                    aria-hidden
-                    width={11}
-                    height={11}
-                    className="block h-[10.85px] w-[11.41px] max-w-none"
-                  />
-                </span>
-              </span>
-              <p className="font-inter text-[13px] font-semibold uppercase leading-[1.5] tracking-[1.56px] text-[#d9b88e]">
-                Start your project
-              </p>
-            </div>
-
-            <h2 className="w-full font-jakarta text-[34px] font-bold leading-[1.06] tracking-[-1.35px] text-white md:text-[44px] xl:text-[54px]">
-              Let&apos;s turn your idea into{" "}
-              <span className="font-instrument text-[42px] font-normal italic leading-[1.06] text-[#d9b88e] md:text-[54px] xl:text-[66px]">
-                working software
-              </span>
-            </h2>
-
-            <p className="w-full max-w-[480px] font-inter text-[16px] font-normal leading-[1.6] text-[#a8998b] md:text-[18px]">
-              Share a few details about your project, and our team will reply
-              within [24 hours] with next steps and an initial estimate.
-            </p>
-
-            <ul className="flex flex-col items-start gap-[14px]">
-              {POINTS.map((point) => (
-                <li key={point} className="flex items-center gap-[12px]">
-                  <span className="flex shrink-0 items-start rounded-[999px] bg-[#c49a6c] p-[5px]">
-                    <Image
-                      src={`${ASSETS}/check.svg`}
-                      alt=""
-                      aria-hidden
-                      width={14}
-                      height={14}
-                      className="block size-[14px]"
-                    />
+            {children ?? (
+              <>
+                <div className="flex items-center gap-[10px]">
+                  <span className="relative size-[12px] shrink-0">
+                    <span className="absolute inset-[0_2.45%_9.55%_2.45%]">
+                      <Image
+                        src={`${ASSETS}/eyebrow-star.svg`}
+                        alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
+                        aria-hidden
+                        width={11}
+                        height={11}
+                        className="block h-[10.85px] w-[11.41px] max-w-none"
+                      />
+                    </span>
                   </span>
-                  <span className="font-inter text-[16px] font-medium leading-[1.5] text-white">
-                    {point}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                  <p className="font-inter text-[13px] font-semibold uppercase leading-[1.5] tracking-[1.56px] text-[#d9b88e]">
+                    Start your project
+                  </p>
+                </div>
 
-            <div className="h-px w-full bg-[#ffffff1a]" />
-
-            <ul className="flex flex-col items-start gap-[16px]">
-              <ContactRow
-                title="Email"
-                label={CONTACT_EMAIL.label}
-                href={CONTACT_EMAIL.href}
-                icon={
-                  <span className="flex size-[18px] items-center justify-center overflow-hidden">
-                    <Image
-                      src={`${ASSETS}/mail.svg`}
-                      alt=""
-                      aria-hidden
-                      width={17}
-                      height={14}
-                      className="block h-[13.5px] w-[16.5px] max-w-none"
-                    />
+                <h2 className="w-full font-jakarta text-[34px] font-bold leading-[1.06] tracking-[-1.35px] text-white md:text-[44px] xl:text-[54px]">
+                  Let&apos;s turn your idea into{" "}
+                  <span className="font-instrument text-[42px] font-normal italic leading-[1.06] text-[#d9b88e] md:text-[54px] xl:text-[66px]">
+                    working software
                   </span>
-                }
-              />
-              <ContactRow
-                title="Phone"
-                label={CONTACT_PHONE.label}
-                href={CONTACT_PHONE.href}
-                icon={
-                  <Image
-                    src={`${ASSETS}/phone.svg`}
-                    alt=""
-                    aria-hidden
-                    width={18}
-                    height={18}
-                    className="block size-[18px]"
-                  />
-                }
-              />
-              <ContactRow
-                title="Office"
-                label={CONTACT_OFFICE.label}
-                href={CONTACT_OFFICE.href}
-                icon={
-                  <span className="flex size-[18px] items-center justify-center overflow-hidden">
-                    <Image
-                      src={`${ASSETS}/map-pin.svg`}
-                      alt=""
-                      aria-hidden
-                      width={14}
-                      height={17}
-                      className="block h-[16.5px] w-[13.5px] max-w-none"
-                    />
-                  </span>
-                }
-              />
-            </ul>
+                </h2>
 
-            {/* Call option */}
-            <div className="flex w-full flex-wrap items-center gap-[16px] rounded-[18px] border border-[#ffffff1f] bg-[#ffffff0d] px-[20px] py-[18px]">
-              <span className="flex shrink-0 items-start rounded-[12px] bg-[#c49a6c] p-[11px]">
-                <span className="relative size-[20px] overflow-hidden">
-                  <Image
-                    src={`${ASSETS}/calendar-clock.svg`}
-                    alt=""
-                    aria-hidden
-                    width={18}
-                    height={18}
-                    className="absolute left-[1.67px] top-[0.83px] block h-[18.33px] w-[17.5px] max-w-none"
-                  />
-                </span>
-              </span>
-              <div className="flex min-w-0 flex-1 basis-[180px] flex-col gap-[2px] leading-[1.5] xl:basis-0">
-                <h3 className="font-jakarta text-[16px] font-bold text-white">
-                  Prefer to talk?
-                </h3>
-                <p className="font-inter text-[14px] font-normal text-[#a8998b] xl:whitespace-nowrap xl:text-[13px]">
-                  Book a free 30-minute consultation call.
+                <p className="w-full max-w-[480px] font-inter text-[16px] font-normal leading-[1.6] text-[#a8998b] md:text-[18px]">
+                  Share a few details about your project, and our team will
+                  reply within [24 hours] with next steps and an initial
+                  estimate.
                 </p>
-              </div>
-              <a
-                href={CONTACT_PHONE.href || "#project-enquiry-form"}
-                className="flex min-h-[44px] shrink-0 items-center rounded-[999px] border border-[#ffffff59] px-[20px] py-[12px] font-jakarta text-[14px] font-semibold leading-[1.5] text-white transition-colors hover:border-white hover:bg-white hover:text-[#15110d] focus-visible:border-white focus-visible:bg-white focus-visible:text-[#15110d] focus-visible:outline-none"
-              >
-                Schedule a call
-              </a>
-            </div>
+
+                <ul className="flex flex-col items-start gap-[14px]">
+                  {POINTS.map((point) => (
+                    <li key={point} className="flex items-center gap-[12px]">
+                      <span className="flex shrink-0 items-start rounded-[999px] bg-[#c49a6c] p-[5px]">
+                        <Image
+                          src={`${ASSETS}/check.svg`}
+                          alt={imgLabel(`${ASSETS}/check.svg`)} title={imgLabel(`${ASSETS}/check.svg`)}
+                          aria-hidden
+                          width={14}
+                          height={14}
+                          className="block size-[14px]"
+                        />
+                      </span>
+                      <span className="font-inter text-[16px] font-medium leading-[1.5] text-white">
+                        {point}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="h-px w-full bg-[#ffffff1a]" />
+
+                <ul className="flex flex-col items-start gap-[16px]">
+                  <ContactRow
+                    title="Email"
+                    label={CONTACT_EMAIL.label}
+                    href={CONTACT_EMAIL.href}
+                    icon={
+                      <span className="flex size-[18px] items-center justify-center overflow-hidden">
+                        <Image
+                          src={`${ASSETS}/mail.svg`}
+                          alt={imgLabel(`${ASSETS}/mail.svg`)} title={imgLabel(`${ASSETS}/mail.svg`)}
+                          aria-hidden
+                          width={17}
+                          height={14}
+                          className="block h-[13.5px] w-[16.5px] max-w-none"
+                        />
+                      </span>
+                    }
+                  />
+                  <ContactRow
+                    title="Phone"
+                    label={CONTACT_PHONE.label}
+                    href={CONTACT_PHONE.href}
+                    icon={
+                      <Image
+                        src={`${ASSETS}/phone.svg`}
+                        alt={imgLabel(`${ASSETS}/phone.svg`)} title={imgLabel(`${ASSETS}/phone.svg`)}
+                        aria-hidden
+                        width={18}
+                        height={18}
+                        className="block size-[18px]"
+                      />
+                    }
+                  />
+                  <ContactRow
+                    title="Office"
+                    label={CONTACT_OFFICE.label}
+                    href={CONTACT_OFFICE.href}
+                    icon={
+                      <span className="flex size-[18px] items-center justify-center overflow-hidden">
+                        <Image
+                          src={`${ASSETS}/map-pin.svg`}
+                          alt={imgLabel(`${ASSETS}/map-pin.svg`)} title={imgLabel(`${ASSETS}/map-pin.svg`)}
+                          aria-hidden
+                          width={14}
+                          height={17}
+                          className="block h-[16.5px] w-[13.5px] max-w-none"
+                        />
+                      </span>
+                    }
+                  />
+                </ul>
+
+                {/* Call option */}
+                <div className="flex w-full flex-wrap items-center gap-[16px] rounded-[18px] border border-[#ffffff1f] bg-[#ffffff0d] px-[20px] py-[18px]">
+                  <span className="flex shrink-0 items-start rounded-[12px] bg-[#c49a6c] p-[11px]">
+                    <span className="relative size-[20px] overflow-hidden">
+                      <Image
+                        src={`${ASSETS}/calendar-clock.svg`}
+                        alt={imgLabel(`${ASSETS}/calendar-clock.svg`)} title={imgLabel(`${ASSETS}/calendar-clock.svg`)}
+                        aria-hidden
+                        width={18}
+                        height={18}
+                        className="absolute left-[1.67px] top-[0.83px] block h-[18.33px] w-[17.5px] max-w-none"
+                      />
+                    </span>
+                  </span>
+                  <div className="flex min-w-0 flex-1 basis-[180px] flex-col gap-[2px] leading-[1.5] xl:basis-0">
+                    <h3 className="font-jakarta text-[16px] font-bold text-white">
+                      Prefer to talk?
+                    </h3>
+                    <p className="font-inter text-[14px] font-normal text-[#a8998b] xl:whitespace-nowrap xl:text-[13px]">
+                      Book a free 30-minute consultation call.
+                    </p>
+                  </div>
+                  <a title="Schedule a call"
+                    href={CONTACT_PHONE.href || "#project-enquiry-form"}
+                    className="flex min-h-[44px] shrink-0 items-center rounded-[999px] border border-[#ffffff59] px-[20px] py-[12px] font-jakarta text-[14px] font-semibold leading-[1.5] text-white transition-colors hover:border-white hover:bg-white hover:text-[#15110d] focus-visible:border-white focus-visible:bg-white focus-visible:text-[#15110d] focus-visible:outline-none"
+                  >
+                    Schedule a call
+                  </a>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Enquiry form */}
@@ -713,7 +725,7 @@ export default function ContactSection() {
                 What do you need help with?
               </p>
               <div className="flex w-full flex-wrap content-start items-start gap-[8px]">
-                {HELP_OPTIONS.map((option, index) => {
+                {serviceOptions.map((option, index) => {
                   const isSelected = form.services.includes(option);
 
                   return (
@@ -745,6 +757,9 @@ export default function ContactSection() {
                 Estimated budget
               </p>
               <BudgetDropdown
+                placeholder={
+                  children ? "Select an estimated budget" : undefined
+                }
                 labelId={`${id}-budget-label`}
                 value={form.budget}
                 onChange={(value) => updateField("budget", value)}
@@ -793,7 +808,7 @@ export default function ContactSection() {
                 {form.ndaRequested ? (
                   <Image
                     src={`${ASSETS}/check.svg`}
-                    alt=""
+                    alt={imgLabel(`${ASSETS}/check.svg`)} title={imgLabel(`${ASSETS}/check.svg`)}
                     width={14}
                     height={14}
                     className="block size-[14px]"
@@ -837,14 +852,20 @@ export default function ContactSection() {
             </div>
 
             <p className="font-inter text-[13px] font-normal leading-[1.5] text-[#8a7e73]">
-              We use your details only to respond to your enquiry. Read our{" "}
-              <a
-                href="#"
-                className="font-semibold text-[#8e6339] underline-offset-2 transition-colors hover:text-[#15110d] hover:underline focus-visible:text-[#15110d] focus-visible:underline focus-visible:outline-none"
-              >
-                privacy policy
-              </a>
-              .
+              We use your details only to respond to your enquiry.
+              {!children && (
+                <>
+                  {" "}
+                  Read our{" "}
+                  <a title="privacy policy"
+                    href="#"
+                    className="font-semibold text-[#8e6339] underline-offset-2 transition-colors hover:text-[#15110d] hover:underline focus-visible:text-[#15110d] focus-visible:underline focus-visible:outline-none"
+                  >
+                    privacy policy
+                  </a>
+                  .
+                </>
+              )}
             </p>
           </form>
         </div>

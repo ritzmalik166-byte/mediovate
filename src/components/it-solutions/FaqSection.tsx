@@ -1,5 +1,8 @@
 "use client";
 
+import { faq as landingFaq } from "@/data/itLanding";
+import AccentTitle from "./AccentTitle";
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -63,7 +66,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 max-w-none"
@@ -120,7 +123,7 @@ function FaqItem({
           >
             <Image
               src={`${ASSETS}/icon-plus.svg`}
-              alt=""
+              alt={imgLabel(`${ASSETS}/icon-plus.svg`)} title={imgLabel(`${ASSETS}/icon-plus.svg`)}
               width={16}
               height={16}
               className={`absolute transition-opacity duration-300 ${
@@ -129,7 +132,7 @@ function FaqItem({
             />
             <Image
               src={`${ASSETS}/icon-minus.svg`}
-              alt=""
+              alt={imgLabel(`${ASSETS}/icon-minus.svg`)} title={imgLabel(`${ASSETS}/icon-minus.svg`)}
               width={16}
               height={16}
               className={`absolute transition-opacity duration-300 ${
@@ -158,7 +161,7 @@ function FaqItem({
   );
 }
 
-export default function FaqSection({ faqs = FAQS }: { faqs?: Faq[] }) {
+export default function FaqSection({ faqs = FAQS, landing = false }: { faqs?: Faq[]; landing?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -168,15 +171,16 @@ export default function FaqSection({ faqs = FAQS }: { faqs?: Faq[] }) {
           <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0 xl:w-[400px]">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-1.3px] text-[#1c1714] md:text-[44px] xl:text-[52px]">
-              Frequently asked{" "}
+              {landing ? <AccentTitle title={landingFaq.title} accent="Software Development" className="font-instrument text-[1.18em] font-normal italic text-[#8e6339]" /> : <>Frequently asked{" "}
               <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
                 questions
               </span>
+            </>}
             </h2>
             <p className="max-w-[380px] font-inter text-[16px] leading-[1.6] text-[#5e544c] xl:text-[17px]">
               Can&apos;t find the answer you need? Our team is happy to help.
             </p>
-            <a
+            <a title="Ask us a question"
               href="#contact"
               className="inline-flex min-h-11 items-center gap-[10px] rounded-full bg-[#8e6339] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white transition-colors hover:bg-[#15110d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
             >

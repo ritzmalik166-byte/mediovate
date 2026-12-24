@@ -1,3 +1,6 @@
+import { services } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,6 +16,8 @@ type Service = {
   number: string;
   title: string;
   description: string;
+  details: string;
+  includes: string[];
   chips: string[];
   linkLabel: string;
   href: string;
@@ -24,16 +29,39 @@ type FeaturedService = Service & {
   image: string;
 };
 
+function serviceCopy(index: number) {
+  const item = services.items[index];
+  const [description, ...rest] = item.intro.join(" ").split(/(?<=\.) /);
+  return {
+    title: item.title,
+    description,
+    details: rest.join(" "),
+    includes: item.includes,
+    linkLabel: item.cta,
+    href: "/it-solutions/services/" + item.slug,
+  };
+}
+
+const cloud = services.items[5];
+
+function ServiceDetails({ service }: { service: Service }) {
+  return (
+    <details className="w-full text-sm leading-relaxed">
+      <summary className="cursor-pointer font-semibold">Our services include</summary>
+      <p className="mt-3">{service.details}</p>
+      <ul className="mt-3 list-disc pl-5">
+        {service.includes.map(item => <li key={item}>{item}</li>)}
+      </ul>
+    </details>
+  );
+}
+
 const FEATURED_SERVICES: FeaturedService[] = [
   {
     theme: "dark",
     number: "01",
-    title: "Mobile app development",
-    description:
-      "We build iOS, Android and cross-platform apps that load quickly, feel natural on every device and are ready for app store approval.",
+    ...serviceCopy(2),
     chips: ["iOS", "Android", "Flutter", "React Native"],
-    linkLabel: "Explore mobile app development",
-    href: "/it-solutions/services/mobile-app-development",
     icon: {
       src: `${ASSETS}/icon-smartphone.svg`,
       width: 15.1667,
@@ -44,12 +72,8 @@ const FEATURED_SERVICES: FeaturedService[] = [
   {
     theme: "light",
     number: "02",
-    title: "Web development",
-    description:
-      "From company websites to data-heavy web applications, we write clean, scalable code with React, Angular, Node.js, Python and other proven frameworks.",
+    ...serviceCopy(1),
     chips: ["Website development", "Web applications", "ReactJS", "Node.js"],
-    linkLabel: "Explore web development",
-    href: "/it-solutions/services/web-development",
     icon: { src: `${ASSETS}/icon-code-xml.svg`, width: 26, height: 26 },
     image: `${ASSETS}/web-development.png`,
   },
@@ -58,12 +82,8 @@ const FEATURED_SERVICES: FeaturedService[] = [
 const SERVICES: Service[] = [
   {
     number: "03",
-    title: "E-commerce and CMS development",
-    description:
-      "We set up online stores, marketplaces and content platforms that your team can update without calling a developer for every change.",
+    ...serviceCopy(3),
     chips: ["Shopify", "Magento", "WordPress", "Marketplaces"],
-    linkLabel: "Explore e-commerce development",
-    href: "/it-solutions/services/ecommerce-cms-development",
     icon: {
       src: `${ASSETS}/icon-shopping-cart.svg`,
       width: 23.7792,
@@ -72,12 +92,8 @@ const SERVICES: Service[] = [
   },
   {
     number: "04",
-    title: "Custom software development",
-    description:
-      "When ready-made tools stop fitting your process, we build CRM, ERP, SaaS and other business software that matches how your team actually works.",
+    ...serviceCopy(0),
     chips: ["Enterprise software", "CRM", "ERP", "SaaS products"],
-    linkLabel: "Explore custom software",
-    href: "/it-solutions/services/custom-software-development",
     icon: {
       src: `${ASSETS}/icon-blocks.svg`,
       width: 23.8333,
@@ -86,22 +102,14 @@ const SERVICES: Service[] = [
   },
   {
     number: "05",
-    title: "Emerging technologies",
-    description:
-      "We bring AI chatbots, voice agents, cloud infrastructure and automated testing into products that need to do more with less manual effort.",
+    ...serviceCopy(4),
     chips: ["AI development", "AI chatbots", "AWS cloud", "Selenium testing"],
-    linkLabel: "Explore emerging technologies",
-    href: "/it-solutions/services/emerging-technologies",
     icon: { src: `${ASSETS}/icon-cpu.svg`, width: 23.8333, height: 23.8333 },
   },
   {
     number: "06",
-    title: "Influencer marketing",
-    description:
-      "We match your brand with the right creators on Instagram, YouTube and LinkedIn, then run the campaign end to end, from briefs and contracts to content approval and results reporting.",
+    ...serviceCopy(6),
     chips: ["Instagram", "YouTube", "Creator campaigns", "UGC content"],
-    linkLabel: "Explore influencer marketing",
-    href: "/it-solutions/services/influencer-marketing",
     icon: {
       src: `${ASSETS}/icon-megaphone.svg`,
       width: 23.8333,
@@ -116,7 +124,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-[12px] shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 h-[10.8541px] w-[11.4127px] max-w-none"
@@ -148,7 +156,7 @@ function IconTile({
       >
         <Image
           src={icon.src}
-          alt=""
+          alt={imgLabel(icon.src)} title={imgLabel(icon.src)}
           width={icon.width}
           height={icon.height}
           className="max-w-none shrink-0"
@@ -192,7 +200,7 @@ function ExploreLink({
   className: string;
 }) {
   return (
-    <Link
+    <Link title="\u2192"
       href={href}
       className={`group/link inline-flex min-h-[44px] items-center gap-[8px] rounded-[6px] font-jakarta text-[15px] font-semibold leading-[1.5] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 xl:min-h-0 ${className}`}
     >
@@ -211,8 +219,8 @@ function FeaturedCard({ service }: { service: FeaturedService }) {
   const dark = service.theme === "dark";
   return (
     <li
-      className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] sm:flex-row xl:h-[490px] ${
-        dark ? "bg-[#15110d]" : "border border-[#e6d3bd] bg-[#f3e9dd]"
+      className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] sm:flex-row xl:min-h-[490px] ${
+        dark ? "bg-[#15110d] text-white" : "border border-[#e6d3bd] bg-[#f3e9dd]"
       }`}
     >
       <div className="flex min-w-0 flex-1 flex-col items-start gap-[18px] p-6 sm:p-[36px]">
@@ -256,6 +264,7 @@ function FeaturedCard({ service }: { service: FeaturedService }) {
               : "border-[#e9e0d5] bg-white text-[#5e544c]"
           }
         />
+        <ServiceDetails service={service} />
         <div className="min-h-px w-full flex-1" />
         <ExploreLink
           href={service.href}
@@ -267,10 +276,10 @@ function FeaturedCard({ service }: { service: FeaturedService }) {
           }
         />
       </div>
-      <div className="relative h-[220px] w-full shrink-0 sm:h-auto sm:w-[250px] sm:self-stretch">
+      <div className="relative h-[220px] w-full shrink-0 sm:h-auto sm:w-[min(40%,250px)] sm:self-stretch">
         <Image
           src={service.image}
-          alt=""
+          alt={imgLabel(service.image)} title={imgLabel(service.image)}
           aria-hidden
           fill
           sizes="(min-width: 640px) 250px, 100vw"
@@ -313,6 +322,7 @@ function ServiceCard({
           className="xl:max-w-[460px]"
           chipClassName="border-[#e9e0d5] bg-white text-[#5e544c]"
         />
+        <ServiceDetails service={service} />
         <div className="min-h-px w-full flex-1" />
         <ExploreLink
           href={service.href}
@@ -332,22 +342,16 @@ export default function ServicesSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
             <div className="flex w-full max-w-[620px] flex-col items-start gap-[20px]">
-              <Eyebrow>What we build</Eyebrow>
+              <Eyebrow>{services.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-1.3px] text-[#1c1714] md:text-[44px] xl:text-[52px]">
-                Development services{" "}
-                <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  built around
-                </span>{" "}
-                your goals
+                <AccentTitle title={services.title} accent="IT Services" className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
             </div>
             <div className="flex w-full max-w-[440px] flex-col items-start gap-[24px]">
               <p className="font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] md:text-[17px]">
-                Whether you need a fast company website or a complex enterprise
-                platform, our team handles design, development, testing and
-                launch under one roof.
+                {services.intro.join(" ")}
               </p>
-              <Link
+              <Link title="View all services"
                 href="/it-solutions/services"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-[28px] py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
               >
@@ -384,19 +388,21 @@ export default function ServicesSection() {
             />
             <div className="flex min-w-0 flex-1 flex-col items-start gap-[6px]">
               <h3 className="font-jakarta text-[20px] font-bold leading-[1.5] tracking-[-0.48px] text-white md:text-[24px]">
-                Software for market research teams
+                {cloud.title}
               </h3>
               <p className="w-full max-w-[640px] font-inter text-[15px] font-normal leading-[1.55] text-[#a8998b]">
-                We build survey creation tools, panel management systems and
-                fraud detection that keeps your response data clean and
-                reliable.
+                {cloud.intro.join(" ")}
               </p>
+              <ul className="flex flex-wrap gap-2 text-xs text-[#e9dfd4]">
+                {cloud.includes.map(item => <li className="rounded-full border border-white/20 px-3 py-1" key={item}>{item}</li>)}
+              </ul>
+
             </div>
-            <Link
-              href="#solutions"
+            <Link title={cloud.cta}
+              href={"/it-solutions/services/" + cloud.slug}
               className="inline-flex max-w-full shrink-0 items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-6 py-[17px] text-center font-jakarta text-[15px] font-semibold leading-[1.5] text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e] sm:px-[28px] sm:text-[16px]"
             >
-              <span>See research software solutions</span>
+              <span>{cloud.cta}</span>
               <span aria-hidden>→</span>
             </Link>
             {/* Decorative star motif: 220px box at right 120px / top -60px in the 1200px frame */}
@@ -406,7 +412,7 @@ export default function ServicesSection() {
             >
               <Image
                 src={`${ASSETS}/callout-star-motif.svg`}
-                alt=""
+                alt={imgLabel(`${ASSETS}/callout-star-motif.svg`)} title={imgLabel(`${ASSETS}/callout-star-motif.svg`)}
                 width={183.271}
                 height={175.166}
                 className="absolute left-[18.37px] top-[14.12px] h-[175.166px] w-[183.271px] max-w-none"

@@ -1,7 +1,12 @@
+import { hero } from "@/data/itLanding";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
 const ASSETS = "/assets/it-solutions/hero";
+
+const label = (name: string) =>
+  name.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 /** Renders a design SVG at its own intrinsic size, centred in a fixed icon box. */
 function Icon({
@@ -23,7 +28,8 @@ function Icon({
     >
       <Image
         src={`${ASSETS}/${name}.svg`}
-        alt=""
+        alt={label(name)}
+        title={label(name)}
         width={w}
         height={h}
         style={{ width: w, height: h }}
@@ -32,7 +38,6 @@ function Icon({
   );
 }
 
-const PROOF_BADGES = ["[Clutch rating]", "[GoodFirms rating]", "[Partner badge]"];
 
 const SIDEBAR_ICONS = [
   { name: "layout-dashboard", w: 13.3333, h: 13.3333, active: true },
@@ -114,7 +119,8 @@ function BrowserWindow() {
             ))}
             <Image
               src={`${ASSETS}/chart-area.svg`}
-              alt=""
+              alt="Chart area"
+              title="Chart area"
               aria-hidden
               width={400}
               height={160}
@@ -122,7 +128,8 @@ function BrowserWindow() {
             />
             <Image
               src={`${ASSETS}/chart-line.svg`}
-              alt=""
+              alt="Chart line"
+              title="Chart line"
               aria-hidden
               width={401}
               height={113}
@@ -130,7 +137,8 @@ function BrowserWindow() {
             />
             <Image
               src={`${ASSETS}/chart-point.svg`}
-              alt=""
+              alt="Chart point"
+              title="Chart point"
               aria-hidden
               width={12}
               height={12}
@@ -324,14 +332,16 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <Image
           src={`${ASSETS}/glow-bronze.svg`}
-          alt=""
+          alt="Glow bronze"
+          title="Glow bronze"
           width={1100}
           height={1100}
           className="its-glow-pulse absolute top-[-420px] left-[calc(50%-80px)] size-[1100px] xl:right-[-300px] xl:left-auto max-w-none"
         />
         <Image
           src={`${ASSETS}/glow-deep.svg`}
-          alt=""
+          alt="Glow deep"
+          title="Glow deep"
           width={900}
           height={900}
           className="absolute top-[420px] left-[calc(50%-1100px)] size-[900px] xl:left-[-380px] max-w-none"
@@ -349,7 +359,8 @@ export default function HeroSection() {
           <div className="flex size-[760px] flex-none rotate-8 items-center justify-center">
             <Image
               src={`${ASSETS}/star-motif.svg`}
-              alt=""
+              alt="Star motif"
+              title="Star motif"
               width={634}
               height={606}
               className="its-spin-slow h-[605.118px] w-[633.117px] max-w-none -translate-y-[28.6px]"
@@ -365,8 +376,8 @@ export default function HeroSection() {
         aria-hidden
       />
 
-      <div className="its-container-full relative flex flex-col gap-12 pt-[124px] pb-14 md:pt-[140px] xl:flex-row xl:items-start xl:justify-between xl:gap-5 xl:pt-[176px] xl:pb-10 min-[90rem]:pb-[3px]">
-        <div className="flex w-full min-w-0 flex-col items-start gap-6 xl:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:w-[660px] min-[90rem]:flex-none">
+      <div className="its-container-full relative flex flex-col gap-12 pt-[124px] pb-14 md:pt-[140px] xl:flex-row xl:items-center xl:justify-between xl:gap-5 xl:pt-[176px] xl:pb-20">
+        <div className="flex w-full min-w-0 flex-col items-start gap-6 xl:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:max-w-[660px]">
           <div
             className="its-hero-in flex max-w-full items-center gap-[10px] rounded-full border border-[#ffffff1f] bg-[#ffffff0f] py-[8px] pr-[16px] pl-[8px]"
             style={{ "--i": 0 } as CSSProperties}
@@ -375,46 +386,40 @@ export default function HeroSection() {
               New
             </span>
             <p className="font-inter text-[13px] leading-[1.5] font-medium text-[#e9dfd4] sm:text-[14px]">
-              Custom software development and IT solutions
+              {hero.label}
             </p>
           </div>
 
           <h1
             style={{ "--i": 1 } as CSSProperties}
-            className="its-hero-in w-full font-jakarta text-[40px] leading-[1.04] font-bold tracking-[-1.2px] text-white sm:text-[56px] sm:tracking-[-1.68px] xl:text-[60px] xl:tracking-[-1.8px] min-[90rem]:text-[72px] min-[90rem]:tracking-[-2.16px]">
-            Custom software solutions{" "}
-            <span className="its-sheen font-instrument text-[1.2222em] font-normal text-[#d9b88e] italic">
-              built around
-            </span>{" "}
-            your business
-          </h1>
+            className="its-hero-in w-full font-jakarta text-[clamp(1.85rem,9vw,2.5rem)] leading-[1.04] font-bold tracking-[-1.2px] text-white sm:text-[56px] sm:tracking-[-1.68px] xl:text-[56px] xl:tracking-[-1.8px] min-[90rem]:text-[64px] min-[90rem]:tracking-[-2.16px]">
+                <AccentTitle title={hero.title} accent="Company in India" className="its-sheen font-instrument text-[1.2222em] font-normal text-[#d9b88e] italic" />
+              </h1>
 
           <p
             style={{ "--i": 2 } as CSSProperties}
-            className="its-hero-in w-full max-w-[580px] font-inter text-[16px] leading-[1.6] text-[#a8998b] sm:text-[18px] xl:text-[19px]">
-            Transform your ideas into powerful digital experiences with custom
-            website development, web applications, mobile apps and enterprise
-            software solutions.
+            className="its-hero-in w-full max-w-[580px] font-inter text-[16px] leading-[1.6] text-[#c9bdb1] sm:text-[17px]">
+            {hero.intro.join(" ")}
           </p>
 
           <div
             style={{ "--i": 3 } as CSSProperties}
-            className="its-hero-in flex w-full flex-col gap-[14px] sm:w-auto sm:flex-row sm:items-center"
+            className="its-hero-in flex w-full flex-col gap-[14px] sm:w-auto sm:flex-row sm:flex-wrap sm:items-center"
           >
             <a
-              href="#services"
-              className="group/cta flex items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-[28px] py-[17px] font-jakarta text-[16px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              href="#contact" title={hero.primary}
+              className="group/cta flex items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-[28px] py-[17px] font-jakarta text-[16px] leading-[1.5] font-semibold text-center text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span>Explore our services</span>
+              <span>{hero.primary}</span>
               <span aria-hidden className="transition-transform duration-200 group-hover/cta:translate-x-1">
                 →
               </span>
             </a>
             <a
-              href="#contact"
-              className="flex items-center justify-center rounded-full border border-[#ffffff59] px-[28px] py-[17px] font-jakarta text-[16px] leading-[1.5] font-semibold whitespace-nowrap text-white transition-colors hover:border-white hover:bg-[#ffffff1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c49a6c]"
+              href="#services" title={hero.secondary}
+              className="flex items-center justify-center rounded-full border border-[#ffffff59] px-[28px] py-[17px] font-jakarta text-[16px] leading-[1.5] font-semibold text-center text-white transition-colors hover:border-white hover:bg-[#ffffff1a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c49a6c]"
             >
-              Let&apos;s discuss your project
+              {hero.secondary}
             </a>
           </div>
 
@@ -429,35 +434,9 @@ export default function HeroSection() {
             </p>
           </div>
 
-          <div
-            style={{ "--i": 5 } as CSSProperties}
-            className="its-hero-in flex flex-wrap items-center gap-x-[14px] gap-y-[10px] pt-[12px] min-[90rem]:w-[770px] min-[90rem]:flex-nowrap"
-          >
-            <p className="w-full font-inter text-[13px] leading-[1.5] whitespace-nowrap text-[#a8998b] sm:w-auto">
-              Rated by clients on
-            </p>
-            {PROOF_BADGES.map((badge) => (
-              <div
-                key={badge}
-                className="flex items-center gap-[8px] rounded-[10px] border border-[#ffffff1f] bg-[#ffffff0d] px-[14px] py-[9px]"
-              >
-                <Image
-                  src={`${ASSETS}/stars.svg`}
-                  alt=""
-                  aria-hidden
-                  width={63}
-                  height={11}
-                  className="h-[11px] w-[63px]"
-                />
-                <p className="font-inter text-[13px] leading-[1.5] font-medium whitespace-nowrap text-[#e9dfd4]">
-                  {badge}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
-        <div className="min-[90rem]:-ml-[20px]">
+        <div className="min-[90rem]:-ml-[20px] max-[360px]:[&>div]:[--s:0.43]">
           <HeroVisual />
         </div>
       </div>

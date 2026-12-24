@@ -1,7 +1,10 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { useState } from "react";
+import AccentTitle from "@/components/it-solutions/AccentTitle";
+import { approvedReviews, testimonials } from "@/data/itLanding";
 
 const ASSETS = "/assets/it-solutions/testimonials";
 
@@ -16,23 +19,16 @@ type Testimonial = {
   sideMeta: string;
 };
 
-const FEATURED_QUOTE =
-  "[Real client quote, 40 to 60 words, ideally mentioning a specific result. Publish only genuine quotes with the client’s written permission.]";
-const SIDE_QUOTE =
-  "[Genuine client quote with written approval, ideally mentioning a specific result.]";
-
-/* One entry per slide (the design shows five dots). All entries are the
-   design's placeholders; replace them with real, approved client quotes. */
-const TESTIMONIALS: Testimonial[] = ["one", "two", "three", "four", "five"].map(
-  (id) => ({
-    id,
-    featuredQuote: FEATURED_QUOTE,
-    sideQuote: SIDE_QUOTE,
-    name: "[Full name]",
-    featuredMeta: "[Role, company name] · [Project type]",
-    sideMeta: "[Role, company] · [Project type]",
-  }),
-);
+/* Only genuine, approved client reviews are shown (see approvedReviews in
+   src/data/itLanding.ts). With none yet, the section shows its intro only. */
+const TESTIMONIALS: Testimonial[] = approvedReviews.map((review, index) => ({
+  id: String(index),
+  featuredQuote: review.quote,
+  sideQuote: review.quote,
+  name: review.name,
+  featuredMeta: review.company,
+  sideMeta: review.company,
+}));
 
 const SIDE_COUNT = 2;
 
@@ -42,7 +38,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 max-w-none"
@@ -60,7 +56,7 @@ function FeaturedQuote({ testimonial }: { testimonial: Testimonial }) {
     <figure className="relative flex flex-col items-start gap-6 overflow-hidden rounded-[28px] bg-[#15110d] p-7 sm:p-10 xl:gap-7 xl:p-12">
       <Image
         src={`${ASSETS}/star-motif.svg`}
-        alt=""
+        alt={imgLabel(`${ASSETS}/star-motif.svg`)} title={imgLabel(`${ASSETS}/star-motif.svg`)}
         aria-hidden
         width={249.915}
         height={238.863}
@@ -84,7 +80,7 @@ function FeaturedQuote({ testimonial }: { testimonial: Testimonial }) {
             <span className="relative block size-6 overflow-hidden">
               <Image
                 src={`${ASSETS}/icon-user.svg`}
-                alt=""
+                alt={imgLabel(`${ASSETS}/icon-user.svg`)} title={imgLabel(`${ASSETS}/icon-user.svg`)}
                 width={16}
                 height={20}
                 className="absolute left-1 top-0.5 max-w-none"
@@ -102,6 +98,7 @@ function FeaturedQuote({ testimonial }: { testimonial: Testimonial }) {
         </div>
         <a
           href="#testimonials"
+          title="Watch client testimonials"
           className="inline-flex min-h-11 shrink-0 items-center gap-[10px] rounded-full border border-[#ffffff40] py-[10px] pl-[10px] pr-4 transition-colors hover:border-[#c49a6c] hover:bg-[#ffffff0f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c49a6c]"
         >
           <span
@@ -110,7 +107,7 @@ function FeaturedQuote({ testimonial }: { testimonial: Testimonial }) {
           >
             <Image
               src={`${ASSETS}/icon-play.svg`}
-              alt=""
+              alt={imgLabel(`${ASSETS}/icon-play.svg`)} title={imgLabel(`${ASSETS}/icon-play.svg`)}
               width={14}
               height={14}
             />
@@ -171,20 +168,18 @@ export default function TestimonialsSection() {
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-16 xl:py-[120px]">
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
             <div className="flex max-w-[620px] flex-col items-start gap-5">
-              <Eyebrow>Testimonials</Eyebrow>
+              <Eyebrow>{testimonials.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-1.3px] text-[#1c1714] md:text-[44px] xl:text-[52px]">
-                What our{" "}
-                <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  clients
-                </span>{" "}
-                say
+                <AccentTitle title={testimonials.title} accent="Working With Mediovate" className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
-              <p className="max-w-[520px] font-inter text-[16px] leading-[1.6] text-[#5e544c] xl:text-[17px]">
-                Feedback from founders and business leaders who trusted us with
-                their products.
-              </p>
+              {testimonials.intro.map((paragraph) => (
+                <p key={paragraph} className="max-w-[620px] font-inter text-[16px] leading-[1.6] text-[#5e544c] xl:text-[17px]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
+            {total > 0 && (
             <div className="flex shrink-0 items-center gap-[14px] rounded-[18px] border border-[#e9e0d5] bg-white px-5 py-[14px]">
               <Image
                 src={`${ASSETS}/rating-stars.svg`}
@@ -202,8 +197,11 @@ export default function TestimonialsSection() {
                 </p>
               </div>
             </div>
+            )}
           </div>
 
+          {total > 0 && (
+          <>
           <div
             id="testimonials-slider"
             role="group"
@@ -253,7 +251,7 @@ export default function TestimonialsSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <a
+              <a title="Read more client stories"
                 href="#portfolio"
                 className="mr-auto inline-flex min-h-11 items-center gap-2 font-jakarta text-[15px] font-semibold leading-[1.5] text-[#8e6339] transition-colors hover:text-[#15110d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8e6339] sm:mr-0"
               >
@@ -269,7 +267,7 @@ export default function TestimonialsSection() {
               >
                 <Image
                   src={`${ASSETS}/arrow-left.svg`}
-                  alt=""
+                  alt={imgLabel(`${ASSETS}/arrow-left.svg`)} title={imgLabel(`${ASSETS}/arrow-left.svg`)}
                   aria-hidden
                   width={18}
                   height={18}
@@ -284,7 +282,7 @@ export default function TestimonialsSection() {
               >
                 <Image
                   src={`${ASSETS}/arrow-right.svg`}
-                  alt=""
+                  alt={imgLabel(`${ASSETS}/arrow-right.svg`)} title={imgLabel(`${ASSETS}/arrow-right.svg`)}
                   aria-hidden
                   width={18}
                   height={18}
@@ -292,6 +290,8 @@ export default function TestimonialsSection() {
               </button>
             </div>
           </div>
+          </>
+          )}
         </div>
       </div>
     </section>

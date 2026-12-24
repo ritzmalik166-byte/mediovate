@@ -1,3 +1,4 @@
+import { seo } from "@/data/itLanding";
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans, Poppins } from "next/font/google";
 import "./globals.css";
@@ -22,12 +23,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.mediovate.in"),
-  title: "Best Influencer Marketing Agency in India | Mediovate",
-  description:
-    "Looking for the best influencer marketing agency in India? Mediovate delivers ROI-driven influencer campaigns, creator collaborations, UGC content, and brand promotions for startups and enterprises.",
-  alternates: {
-    canonical: "/",
-  },
+  ...seo,
+  alternates: { canonical: "/" },
   icons: {
     icon: "/assets/Home/m_logo.png",
     apple: "/assets/Home/m_logo.png",

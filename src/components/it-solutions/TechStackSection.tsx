@@ -1,5 +1,8 @@
 "use client";
 
+import { technology } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
@@ -17,8 +20,6 @@ type Tech = {
 type TechTab = {
   id: string;
   label: string;
-  /** Count badge text, verbatim from the design. */
-  count: string;
   description: string;
   techs: Tech[];
 };
@@ -26,8 +27,7 @@ type TechTab = {
 const TABS: TechTab[] = [
   {
     id: "mobile",
-    label: "Mobile",
-    count: "5",
+    label: technology.items[0].title,
     description: "Native and cross-platform apps for iOS and Android",
     techs: [
       { name: "Swift (iOS)", icon44: `${ASSETS}/swift.svg` },
@@ -43,8 +43,7 @@ const TABS: TechTab[] = [
   },
   {
     id: "frontend",
-    label: "Frontend",
-    count: "3",
+    label: technology.items[1].title,
     description: "Fast, responsive interfaces for websites and web apps",
     techs: [
       {
@@ -58,8 +57,7 @@ const TABS: TechTab[] = [
   },
   {
     id: "backend",
-    label: "Backend",
-    count: "5",
+    label: technology.items[2].title,
     description: "Server-side logic, APIs and integrations",
     techs: [
       { name: "Node.js", icon16: `${ASSETS}/nodejs.svg` },
@@ -70,16 +68,8 @@ const TABS: TechTab[] = [
     ],
   },
   {
-    id: "full-stack",
-    label: "Full stack",
-    count: "2",
-    description: "End-to-end JavaScript stacks for complete products",
-    techs: [{ name: "MEAN stack" }, { name: "MERN stack" }],
-  },
-  {
     id: "ecommerce-cms",
-    label: "E-commerce and CMS",
-    count: "3",
+    label: technology.items[3].title,
     description: "Online stores and content-managed websites",
     techs: [
       { name: "Shopify", icon16: `${ASSETS}/shopify.svg` },
@@ -89,8 +79,7 @@ const TABS: TechTab[] = [
   },
   {
     id: "databases",
-    label: "Databases",
-    count: "3",
+    label: technology.items[4].title,
     description: "Relational and NoSQL data storage",
     techs: [
       { name: "MongoDB", icon16: `${ASSETS}/mongodb.svg` },
@@ -100,8 +89,7 @@ const TABS: TechTab[] = [
   },
   {
     id: "cloud-testing",
-    label: "Cloud and testing",
-    count: "2",
+    label: technology.items[5].title,
     description: "Cloud hosting and automated testing",
     techs: [
       { name: "AWS", icon16: `${ASSETS}/aws.svg` },
@@ -110,8 +98,7 @@ const TABS: TechTab[] = [
   },
   {
     id: "ai",
-    label: "AI",
-    count: "[X]",
+    label: technology.items[6].title,
     description: "Models and frameworks for AI-powered features",
     techs: [
       { name: "OpenAI API" },
@@ -145,7 +132,7 @@ function Eyebrow({ children }: { children: ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 block h-[10.85px] w-[11.41px] max-w-none"
@@ -165,7 +152,7 @@ function TechCard({ tech }: { tech: Tech }) {
       {icon && (
         <Image
           src={icon}
-          alt=""
+          alt={imgLabel(icon)} title={imgLabel(icon)}
           aria-hidden
           width={44}
           height={44}
@@ -186,7 +173,7 @@ function TechChip({ tech }: { tech: Tech }) {
       {icon && (
         <Image
           src={icon}
-          alt=""
+          alt={imgLabel(icon)} title={imgLabel(icon)}
           aria-hidden
           width={16}
           height={16}
@@ -270,21 +257,17 @@ export default function TechStackSection() {
           {/* Header row */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <div className="flex w-full flex-col gap-5 lg:max-w-[700px]">
-              <Eyebrow>Technology stack</Eyebrow>
+              <Eyebrow>{technology.label}</Eyebrow>
               <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-0.85px] text-[#1c1714] md:text-[44px] md:tracking-[-1.1px] xl:text-[52px] xl:tracking-[-1.3px]">
-                Technologies{" "}
-                <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
-                  we work with
-                </span>
+                <AccentTitle title={technology.title} accent="Digital Products" className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]" />
               </h2>
             </div>
             <div className="flex w-full flex-col items-start gap-6 lg:w-[360px] lg:shrink-0 xl:w-[440px]">
               <p className="font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] xl:text-[17px]">
-                We choose the stack that suits your product, budget and
-                long-term plans instead of forcing one tool onto every project.
+                {technology.intro.join(" ")}
               </p>
-              <a
-                href="#technology"
+              <a title="View our full technology stack"
+                href="#technology-tabs"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-6 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339] sm:px-7"
               >
                 <span>View our full technology stack</span>
@@ -296,7 +279,7 @@ export default function TechStackSection() {
           {/* Tabs and panel */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch lg:gap-6">
             <div
-              role="tablist"
+              id="technology-tabs" role="tablist"
               aria-label="Technology categories"
               aria-orientation={isDesktop ? "vertical" : "horizontal"}
               className="flex w-full shrink-0 flex-row gap-[6px] overflow-x-auto rounded-[22px] border border-[#e9e0d5] bg-white p-[10px] [scrollbar-width:none] lg:w-[260px] lg:flex-col lg:self-start lg:overflow-visible xl:w-[300px] [&::-webkit-scrollbar]:hidden"
@@ -339,7 +322,7 @@ export default function TechStackSection() {
                           : "bg-[#f3e9dd] text-[#8e6339]"
                       }`}
                     >
-                      {tab.count}
+                      {tab.techs.length}
                     </span>
                   </button>
                 );

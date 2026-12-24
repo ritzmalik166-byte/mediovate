@@ -1,3 +1,6 @@
+import { solutions } from "@/data/itLanding";
+import { imgLabel } from "@/lib/imgLabel";
+import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/solutions";
@@ -23,44 +26,44 @@ type Solution = {
 
 const SOLUTIONS: Solution[] = [
   {
-    title: "Startup IT solutions",
-    text: "Validate your idea with an MVP, launch quickly and grow the product as real users arrive.",
+    title: solutions.items[0].title,
+    text: solutions.items[0].body,
     linkLabel: "See startup solutions",
     href: "#services",
     icon: { src: `${ASSETS}/icon-rocket.svg`, width: 21.5, height: 21.5, left: 1.5, top: 1 },
     dark: true,
   },
   {
-    title: "Enterprise IT solutions",
-    text: "Modernize legacy systems, connect scattered tools and give large teams secure software that handles heavy workloads.",
+    title: solutions.items[1].title,
+    text: solutions.items[1].body,
     linkLabel: "See enterprise solutions",
     href: "#services",
     icon: { src: `${ASSETS}/icon-building.svg`, width: 22, height: 20, left: 1, top: 2 },
   },
   {
-    title: "Digital transformation",
-    text: "Move paper-based and spreadsheet-driven work into connected digital systems that your whole organization can use.",
+    title: solutions.items[2].title,
+    text: solutions.items[2].body,
     linkLabel: "Start your transformation",
     href: "#contact",
     icon: { src: `${ASSETS}/icon-refresh-ccw-dot.svg`, width: 20, height: 20, left: 2, top: 2 },
   },
   {
-    title: "Business process automation",
-    text: "Cut repetitive manual work with workflows, integrations and AI that take care of routine tasks for your team.",
+    title: solutions.items[3].title,
+    text: solutions.items[3].body,
     linkLabel: "Automate your processes",
     href: "#contact",
     icon: { src: `${ASSETS}/icon-workflow.svg`, width: 20, height: 20, left: 2, top: 2 },
   },
   {
-    title: "Custom software solutions",
-    text: "Get software designed around your exact process when off-the-shelf products force too many compromises.",
+    title: solutions.items[4].title,
+    text: solutions.items[4].body,
     linkLabel: "Discuss custom software",
     href: "#contact",
     icon: { src: `${ASSETS}/icon-puzzle.svg`, width: 24, height: 24, left: 0, top: 0 },
   },
   {
-    title: "SaaS solutions",
-    text: "Plan, build and scale a subscription product with multi-tenant architecture, billing and analytics in place from the start.",
+    title: solutions.items[5].title,
+    text: solutions.items[5].body,
     linkLabel: "Build your SaaS product",
     href: "#contact",
     icon: { src: `${ASSETS}/icon-layers.svg`, width: 22.0165, height: 21.9984, left: 1, top: 1 },
@@ -73,7 +76,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
       <span className="relative block size-3 shrink-0" aria-hidden>
         <Image
           src={`${ASSETS}/eyebrow-star.svg`}
-          alt=""
+          alt={imgLabel(`${ASSETS}/eyebrow-star.svg`)} title={imgLabel(`${ASSETS}/eyebrow-star.svg`)}
           width={11.4127}
           height={10.8541}
           className="absolute left-[0.29px] top-0 h-[10.8541px] w-[11.4127px] max-w-none"
@@ -107,7 +110,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
           <span className="relative block size-6 overflow-hidden">
             <Image
               src={icon.src}
-              alt=""
+              alt={imgLabel(icon.src)} title={imgLabel(icon.src)}
               width={icon.width}
               height={icon.height}
               className="absolute max-w-none"
@@ -125,7 +128,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
         >
           <Image
             src={`${ASSETS}/${dark ? "icon-arrow-up-right-light" : "icon-arrow-up-right-dark"}.svg`}
-            alt=""
+            alt={imgLabel(`${ASSETS}/${dark ? "icon-arrow-up-right-light" : "icon-arrow-up-right-dark"}.svg`)} title={imgLabel(`${ASSETS}/${dark ? "icon-arrow-up-right-light" : "icon-arrow-up-right-dark"}.svg`)}
             width={18}
             height={18}
             className="block max-w-none"
@@ -150,7 +153,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
 
       <div className="min-h-px w-full flex-1" aria-hidden />
 
-      <a
+      <a title="\u2192"
         href={href}
         className={`inline-flex min-h-11 items-center gap-2 rounded-[6px] font-jakarta text-[14px] font-semibold leading-[1.5] outline-none transition-colors after:absolute after:inset-0 after:rounded-[22px] after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 xl:min-h-0 ${
           dark
@@ -172,27 +175,21 @@ export default function SolutionsSection() {
         <div className="flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-20 xl:py-[120px]">
           {/* Left column */}
           <div className="flex w-full flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[320px] lg:shrink-0 xl:w-[380px] xl:gap-7">
-            <Eyebrow>Solutions</Eyebrow>
+            <Eyebrow>{solutions.label}</Eyebrow>
 
             <h2 className="font-jakarta text-[32px] font-bold leading-[1.1] tracking-[-0.8px] text-[#1c1714] md:text-[40px] md:tracking-[-1px] xl:text-[46px] xl:tracking-[-1.15px]">
-              Solutions for the{" "}
-              <span className="font-instrument text-[40px] font-normal italic leading-[1.1] text-[#8e6339] md:text-[50px] xl:text-[58px]">
-                challenges
-              </span>{" "}
-              your business faces
-            </h2>
+                <AccentTitle title={solutions.title} accent="Built Around" className="font-instrument text-[40px] font-normal italic leading-[1.1] text-[#8e6339] md:text-[50px] xl:text-[58px]" />
+              </h2>
 
             <p className="max-w-[560px] font-inter text-[16px] font-normal leading-[1.6] text-[#5e544c] lg:max-w-none xl:text-[17px]">
-              Start here if you know what needs to change in your business but
-              haven&apos;t picked the technology yet. We&apos;ll recommend the
-              right approach.
-            </p>
+                {solutions.intro.join(" ")}
+              </p>
 
-            <a
-              href="#services"
+            <a title={solutions.cta}
+              href="#contact"
               className="inline-flex items-center gap-[10px] rounded-full bg-[#8e6339] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-white outline-none transition-colors hover:bg-[#1c1714] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
             >
-              <span>Explore all solutions</span>
+              <span>{solutions.cta}</span>
               <span aria-hidden>→</span>
             </a>
 
@@ -203,7 +200,7 @@ export default function SolutionsSection() {
               >
                 <Image
                   src={`${ASSETS}/icon-message-circle-question.svg`}
-                  alt=""
+                  alt={imgLabel(`${ASSETS}/icon-message-circle-question.svg`)} title={imgLabel(`${ASSETS}/icon-message-circle-question.svg`)}
                   width={20.1667}
                   height={20.1668}
                   className="absolute left-[0.92px] top-[0.92px] size-[20.1667px] max-w-none"
