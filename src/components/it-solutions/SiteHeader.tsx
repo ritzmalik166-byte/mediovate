@@ -200,8 +200,7 @@ export default function SiteHeader() {
         >
           <Image
             src={`${ASSETS}/mediovate-logo.svg`}
-            alt="Mediovate"
-            title="Mediovate"
+            alt="Mediovate" title="Mediovate"
             width={168}
             height={28}
             priority

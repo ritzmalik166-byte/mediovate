@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { PORTFOLIO_DATA, type PortfolioCategory } from "@/data/v2/homepage";
@@ -80,7 +81,7 @@ export default function PortfolioSection() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden p-[20px]">
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={project.title} title={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
                     className="object-cover object-[center_20%] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
@@ -165,7 +166,7 @@ export default function PortfolioSection() {
               <div className="size-[300px] -rotate-12 sm:size-[360px]">
                 <img
                   src={midPageBanner.largeStarMotif}
-                  alt=""
+                  alt={imgLabel(midPageBanner.largeStarMotif)} title={imgLabel(midPageBanner.largeStarMotif)}
                   className="block size-full object-contain"
                 />
               </div>
@@ -177,7 +178,7 @@ export default function PortfolioSection() {
             >
               <img
                 src={midPageBanner.smallStarMotif}
-                alt=""
+                alt={imgLabel(midPageBanner.smallStarMotif)} title={imgLabel(midPageBanner.smallStarMotif)}
                 className="block size-full object-contain"
               />
             </div>

@@ -248,8 +248,7 @@ export default function OtherServicesSection() {
           <div className="relative aspect-[367/519] w-full shrink-0 overflow-hidden rounded-[20px] max-lg:mx-auto max-lg:max-w-[560px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:max-w-none xl:aspect-auto xl:mx-10 xl:h-[519px] xl:w-[367px]">
             <Image
               src={activeService.image}
-              alt={activeService.imageAlt}
-              title={activeService.imageAlt}
+              alt={activeService.imageAlt} title={activeService.imageAlt}
               fill
               className={`object-cover ${
                 isImageTransitioning
@@ -261,8 +260,7 @@ export default function OtherServicesSection() {
             {outgoingImageIndex !== null ? (
               <Image
                 src={creativeServices[outgoingImageIndex].image}
-                alt={creativeServices[outgoingImageIndex].imageAlt}
-                title={creativeServices[outgoingImageIndex].imageAlt}
+                alt={creativeServices[outgoingImageIndex].imageAlt} title={creativeServices[outgoingImageIndex].imageAlt}
                 fill
                 sizes="(max-width: 1024px) 560px, 380px, 367px"
                 className="z-10 object-cover animate-[dm-image-fade-out_0.5s_ease-out_forwards]"

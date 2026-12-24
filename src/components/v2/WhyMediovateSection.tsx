@@ -46,7 +46,7 @@ export default function WhyMediovateSection() {
               >
                 <Image
                   src={WHY_MEDIOVATE_DATA.teamImage}
-                  alt={WHY_MEDIOVATE_DATA.teamImageAlt}
+                  alt={WHY_MEDIOVATE_DATA.teamImageAlt} title={WHY_MEDIOVATE_DATA.teamImageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 380px"
                   className="object-cover object-[center_22%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"

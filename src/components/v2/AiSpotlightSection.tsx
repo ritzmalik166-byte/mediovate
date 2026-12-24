@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { AI_SPOTLIGHT_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -14,7 +15,7 @@ export default function AiSpotlightSection() {
       {/* Background Glow */}
       <img
         src={AI_SPOTLIGHT_DATA.glowMotif}
-        alt=""
+        alt={imgLabel(AI_SPOTLIGHT_DATA.glowMotif)} title={imgLabel(AI_SPOTLIGHT_DATA.glowMotif)}
         aria-hidden="true"
         className="pointer-events-none absolute left-[-300px] top-[-300px] size-[900px] max-w-none"
       />
@@ -69,7 +70,7 @@ export default function AiSpotlightSection() {
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] sm:h-[380px] sm:aspect-auto lg:ml-[48px] lg:mt-[10px] lg:h-[400px] lg:w-[calc(100%-48px)] xl:ml-[76px] xl:h-[420px] xl:w-[500px]">
                 <Image
                   src={AI_SPOTLIGHT_DATA.visualImage}
-                  alt={AI_SPOTLIGHT_DATA.visualImageAlt}
+                  alt={AI_SPOTLIGHT_DATA.visualImageAlt} title={AI_SPOTLIGHT_DATA.visualImageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 500px"
                   className="object-cover"
@@ -102,7 +103,7 @@ export default function AiSpotlightSection() {
                       <span className="mv-online-dot relative block size-[7px] shrink-0">
                         <img
                           src={chatWidget.onlineDotIcon}
-                          alt=""
+                          alt={imgLabel(chatWidget.onlineDotIcon)} title={imgLabel(chatWidget.onlineDotIcon)}
                           width={7}
                           height={7}
                           className="block size-full object-contain"
@@ -133,7 +134,7 @@ export default function AiSpotlightSection() {
                 <div className="rounded-[999px] bg-[#1a69fd] p-[7px]">
                   <img
                     src={voiceChip.icon}
-                    alt=""
+                    alt={imgLabel(voiceChip.icon)} title={imgLabel(voiceChip.icon)}
                     width={16}
                     height={16}
                     className="size-[16px] object-contain"

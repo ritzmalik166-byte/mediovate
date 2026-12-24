@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useState } from "react";
 import { TECH_STACK_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -109,7 +110,7 @@ export default function TechStackSection() {
                     <div className="size-[44px] shrink-0">
                       <img
                         src={tech.icon}
-                        alt={tech.name}
+                        alt={tech.name} title={tech.name}
                         width={44}
                         height={44}
                         className="block size-full object-contain"
@@ -134,7 +135,7 @@ export default function TechStackSection() {
                   >
                     <img
                       src={chip.icon}
-                      alt=""
+                      alt={imgLabel(chip.icon)} title={imgLabel(chip.icon)}
                       width={16}
                       height={16}
                       className="size-[16px] shrink-0 object-contain"

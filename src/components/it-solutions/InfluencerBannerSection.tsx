@@ -25,26 +25,25 @@ export default function InfluencerBannerSection() {
       aria-labelledby="influencer-banner-title"
       className="relative isolate flex min-h-full overflow-hidden bg-[#15110d]"
     >
-      <div className="its-container-full relative flex flex-1 pt-[124px] pb-20 md:pt-[140px] xl:pt-[150px] xl:pb-24">
-        {/* Hero artwork from mediovate.in */}
-        <Image
-          src={`${HOME}/mediovate hero banner.jpg`}
-          alt="Creators producing content for a Mediovate influencer marketing campaign"
-          title="Influencer marketing campaign"
-          fill
-          sizes="100vw"
-          className="-z-20 object-cover object-right-bottom opacity-90 [filter:sepia(0.35)_saturate(0.9)]"
-        />
+      {/* Hero artwork from mediovate.in */}
+      <Image
+        src={`${HOME}/mediovate hero banner.jpg`}
+        alt="Creators producing content for a Mediovate influencer marketing campaign" title="Creators producing content for a Mediovate influencer marketing campaign"
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover object-right-bottom opacity-90 [filter:sepia(0.35)_saturate(0.9)]"
+      />
 
-        {/* Warm tint: solid on the copy side, opening up over the people */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#15110d_35%,rgba(21,17,13,0.55)_70%,rgba(21,17,13,0.2)_100%)] lg:bg-[linear-gradient(90deg,#15110d_30%,rgba(21,17,13,0.82)_48%,rgba(21,17,13,0.15)_75%,rgba(21,17,13,0)_100%)]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -left-40 -top-40 -z-10 size-[520px] rounded-full bg-[#c49a6c] opacity-25 blur-[120px]"
-        />
+      {/* Warm tint: solid on the copy side, opening up over the people */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#15110d_35%,rgba(21,17,13,0.55)_70%,rgba(21,17,13,0.2)_100%)] lg:bg-[linear-gradient(90deg,#15110d_30%,rgba(21,17,13,0.82)_48%,rgba(21,17,13,0.15)_75%,rgba(21,17,13,0)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-40 -top-40 -z-10 size-[520px] rounded-full bg-[#c49a6c] opacity-25 blur-[120px]"
+      />
+      <div className="its-container-full relative flex flex-1 pt-[124px] pb-20 md:pt-[140px] xl:pt-[150px] xl:pb-24">
 
         
         <div className="relative flex w-full flex-col justify-end gap-7 lg:w-[55%] lg:justify-center">

@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -229,7 +230,7 @@ export default function ProcessSection() {
       {/* Background Glow */}
       <img
         src={PROCESS_DATA.glowMotif}
-        alt=""
+        alt={imgLabel(PROCESS_DATA.glowMotif)} title={imgLabel(PROCESS_DATA.glowMotif)}
         aria-hidden="true"
         className="pointer-events-none absolute left-[700px] top-[-200px] h-[700px] w-[1000px] max-w-none"
       />

@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import { ENGAGEMENT_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
 import { FigmaIconBox, SectionEyebrow } from "./shared";
@@ -45,7 +46,7 @@ export default function EngagementModelsSection() {
                     >
                       <img
                         src={ENGAGEMENT_DATA.starMotif}
-                        alt=""
+                        alt={imgLabel(ENGAGEMENT_DATA.starMotif)} title={imgLabel(ENGAGEMENT_DATA.starMotif)}
                         className="block size-full object-contain"
                       />
                     </div>

@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import { STATS_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
 import StatCounter from "./StatCounter";
@@ -32,13 +33,13 @@ export default function TrustStatsSection() {
               <div className="mv-card-lift-dark relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-[32px] bg-[#050b1a] p-[32px] lg:min-h-[360px] lg:p-[40px]">
                 <img
                   src={featuredStat.ellipseMotif}
-                  alt=""
+                  alt={imgLabel(featuredStat.ellipseMotif)} title={imgLabel(featuredStat.ellipseMotif)}
                   aria-hidden="true"
                   className="pointer-events-none absolute left-[200px] top-[-180px] size-[520px] max-w-none"
                 />
                 <img
                   src={featuredStat.dotGridMotif}
-                  alt=""
+                  alt={imgLabel(featuredStat.dotGridMotif)} title={imgLabel(featuredStat.dotGridMotif)}
                   aria-hidden="true"
                   className="pointer-events-none absolute left-[250px] top-[190px] h-[160px] w-[240px] max-w-none"
                 />
@@ -49,7 +50,7 @@ export default function TrustStatsSection() {
                   <div className="size-[260px] rotate-12">
                     <img
                       src={featuredStat.starMotif}
-                      alt=""
+                      alt={imgLabel(featuredStat.starMotif)} title={imgLabel(featuredStat.starMotif)}
                       className="block size-full object-contain"
                     />
                   </div>
@@ -177,7 +178,7 @@ export default function TrustStatsSection() {
                   <span className="relative block size-[14px] shrink-0">
                     <img
                       src={logo.icon}
-                      alt=""
+                      alt={imgLabel(logo.icon)} title={imgLabel(logo.icon)}
                       width={14}
                       height={14}
                       className="block size-full object-contain"

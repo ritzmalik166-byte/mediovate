@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useState, type FormEvent } from "react";
 import { CONTACT_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -48,13 +49,13 @@ export default function ContactCtaSection() {
       {/* Background Glow & Decorative Star */}
       <img
         src={CONTACT_DATA.glowMotif}
-        alt=""
+        alt={imgLabel(CONTACT_DATA.glowMotif)} title={imgLabel(CONTACT_DATA.glowMotif)}
         aria-hidden="true"
         className="pointer-events-none absolute left-[-350px] top-[-250px] size-[1000px] max-w-none"
       />
       <img
         src={CONTACT_DATA.starMotif}
-        alt=""
+        alt={imgLabel(CONTACT_DATA.starMotif)} title={imgLabel(CONTACT_DATA.starMotif)}
         aria-hidden="true"
         className="pointer-events-none absolute left-[1060px] top-[560px] size-[520px] max-w-none"
       />
@@ -83,7 +84,7 @@ export default function ContactCtaSection() {
                   <span className="flex shrink-0 items-center justify-center rounded-[999px] bg-[#1a69fd] p-[5px]">
                     <img
                       src={CONTACT_DATA.checkIcon}
-                      alt=""
+                      alt={imgLabel(CONTACT_DATA.checkIcon)} title={imgLabel(CONTACT_DATA.checkIcon)}
                       width={14}
                       height={14}
                       className="size-[14px] object-contain"

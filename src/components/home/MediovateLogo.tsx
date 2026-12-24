@@ -48,8 +48,7 @@ export default function MediovateLogo({
   return (
     <Image
       src="/assets/Home/mediovate_logo.png"
-      alt="Mediovate"
-      title="Mediovate - Return to homepage"
+      alt="Mediovate" title="Mediovate"
       width={190}
       height={22}
       priority={priority}

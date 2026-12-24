@@ -1,5 +1,5 @@
-import { about, services, solutions, industries, process } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { about, services, solutions, industries, process } from "@/data/itLanding";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/trust";
@@ -70,7 +70,7 @@ export default function TrustStatsSection() {
                 <p key={paragraph} className="max-w-[920px] font-inter text-[15px] text-[#5e544c] md:text-[16px]">{paragraph}</p>
               ))}
             </div>
-            <a href="#why-mediovate" className="rounded-full border border-[#1c1714] px-6 py-4 text-center font-jakarta font-semibold hover:bg-[#1c1714] hover:text-white">{about.cta} →</a>
+            <a href="#why-mediovate" title={about.cta} className="rounded-full border border-[#1c1714] px-6 py-4 text-center font-jakarta font-semibold hover:bg-[#1c1714] hover:text-white">{about.cta} →</a>
           </div>
         </div>
       </div>

@@ -69,7 +69,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
 const LEGAL_LINKS: FooterLink[] = [
   { label: "Privacy Policy", href: "#" },
   { label: "Terms of Service", href: "#" },
-  { label: "Sitemap", href: "#" },
+  { label: "Sitemap", href: "/sitemap.xml" },
 ];
 
 const columnItemClassName =
@@ -85,8 +85,7 @@ export default function SiteFooter() {
             <div className="flex w-full max-w-[420px] flex-col items-start gap-[22px]">
               <Image
                 src={`${ASSETS}/mediovate-logo.svg`}
-                alt="Mediovate"
-                title="Mediovate"
+                alt="Mediovate" title="Mediovate"
                 width={180}
                 height={30}
                 className="block h-[29.83px] w-[180px] max-w-none"

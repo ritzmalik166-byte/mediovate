@@ -1,5 +1,5 @@
-import { services } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { services } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 import Link from "next/link";

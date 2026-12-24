@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import { SOLUTIONS_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
 import { FigmaIconBox, SectionEyebrow } from "./shared";
@@ -97,7 +98,15 @@ export default function SolutionsSection() {
                             ? "/assets/figma/icons/arrow-up-right-light.svg"
                             : "/assets/figma/icons/arrow-up-right-dark.svg"
                         }
-                        alt=""
+                        alt={imgLabel(
+                          isDark
+                            ? "/assets/figma/icons/arrow-up-right-light.svg"
+                            : "/assets/figma/icons/arrow-up-right-dark.svg"
+                        )} title={imgLabel(
+                          isDark
+                            ? "/assets/figma/icons/arrow-up-right-light.svg"
+                            : "/assets/figma/icons/arrow-up-right-dark.svg"
+                        )}
                         width={18}
                         height={18}
                         className="size-[18px] object-contain"

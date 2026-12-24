@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { SERVICES_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -132,7 +133,7 @@ export default function ServicesOverviewSection() {
                     <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:h-auto sm:w-[210px] lg:w-[200px] xl:w-[250px]">
                       <Image
                         src={service.image}
-                        alt={service.title}
+                        alt={service.title} title={service.title}
                         fill
                         sizes="(max-width: 640px) 100vw, 250px"
                         className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -210,7 +211,7 @@ export default function ServicesOverviewSection() {
             >
               <img
                 src={specialistCallout.starMotif}
-                alt=""
+                alt={imgLabel(specialistCallout.starMotif)} title={imgLabel(specialistCallout.starMotif)}
                 className="block size-full object-contain"
               />
             </div>

@@ -302,8 +302,7 @@ export default function DigitalMarketingServicesSection() {
           <div className="relative order-1 aspect-[835/472] w-full min-w-0 shrink-0 overflow-hidden rounded-[20px] bg-[#f5f0ea] max-lg:mx-auto max-lg:max-w-[560px] lg:order-2 lg:flex-1 xl:aspect-auto xl:h-[472px] xl:w-[835px] xl:flex-none">
             <Image
               src={slides[activeIndex].image}
-              alt={slides[activeIndex].title}
-              title={slides[activeIndex].title}
+              alt={slides[activeIndex].title} title={slides[activeIndex].title}
               fill
               className={`object-cover ${isImageTransitioning
                   ? "animate-[dm-image-fade-in_0.5s_ease-out_forwards]"
@@ -314,8 +313,7 @@ export default function DigitalMarketingServicesSection() {
             {outgoingImageIndex !== null ? (
               <Image
                 src={slides[outgoingImageIndex].image}
-                alt={slides[outgoingImageIndex].title}
-                title={slides[outgoingImageIndex].title}
+                alt={slides[outgoingImageIndex].title} title={slides[outgoingImageIndex].title}
                 fill
                 sizes="(max-width: 1024px) 560px, 835px"
                 className="z-10 object-cover animate-[dm-image-fade-out_0.5s_ease-out_forwards]"

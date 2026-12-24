@@ -1,7 +1,7 @@
 "use client";
 
-import { technology } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { technology } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 import { useId, useRef, useState, useSyncExternalStore } from "react";

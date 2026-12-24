@@ -72,8 +72,7 @@ export default function HeroContent() {
 
       <Image
         src="/assets/Home/influencer_marketing_2.png"
-        alt="Mediovate hero headline graphic"
-        title="Mediovate hero headline graphic"
+        alt="Mediovate hero headline graphic" title="Mediovate hero headline graphic"
         aria-hidden="true"
         width={535}
         height={167}

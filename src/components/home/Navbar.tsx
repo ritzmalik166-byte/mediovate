@@ -211,8 +211,7 @@ export default function Navbar() {
             >
               <Image
                 src="/assets/Home/hamburger_menu.png"
-                alt="Menu icon"
-                title="Open navigation menu"
+                alt="Menu icon" title="Menu icon"
                 aria-hidden="true"
                 width={24}
                 height={24}

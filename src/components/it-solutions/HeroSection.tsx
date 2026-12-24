@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import { hero } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
@@ -5,8 +6,6 @@ import type { CSSProperties } from "react";
 
 const ASSETS = "/assets/it-solutions/hero";
 
-const label = (name: string) =>
-  name.replace(/-/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
 /** Renders a design SVG at its own intrinsic size, centred in a fixed icon box. */
 function Icon({
@@ -28,8 +27,7 @@ function Icon({
     >
       <Image
         src={`${ASSETS}/${name}.svg`}
-        alt={label(name)}
-        title={label(name)}
+        alt={imgLabel(`${ASSETS}/${name}.svg`)} title={imgLabel(`${ASSETS}/${name}.svg`)}
         width={w}
         height={h}
         style={{ width: w, height: h }}
@@ -119,8 +117,7 @@ function BrowserWindow() {
             ))}
             <Image
               src={`${ASSETS}/chart-area.svg`}
-              alt="Chart area"
-              title="Chart area"
+              alt={imgLabel(`${ASSETS}/chart-area.svg`)} title={imgLabel(`${ASSETS}/chart-area.svg`)}
               aria-hidden
               width={400}
               height={160}
@@ -128,8 +125,7 @@ function BrowserWindow() {
             />
             <Image
               src={`${ASSETS}/chart-line.svg`}
-              alt="Chart line"
-              title="Chart line"
+              alt={imgLabel(`${ASSETS}/chart-line.svg`)} title={imgLabel(`${ASSETS}/chart-line.svg`)}
               aria-hidden
               width={401}
               height={113}
@@ -137,8 +133,7 @@ function BrowserWindow() {
             />
             <Image
               src={`${ASSETS}/chart-point.svg`}
-              alt="Chart point"
-              title="Chart point"
+              alt={imgLabel(`${ASSETS}/chart-point.svg`)} title={imgLabel(`${ASSETS}/chart-point.svg`)}
               aria-hidden
               width={12}
               height={12}
@@ -332,16 +327,14 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <Image
           src={`${ASSETS}/glow-bronze.svg`}
-          alt="Glow bronze"
-          title="Glow bronze"
+          alt={imgLabel(`${ASSETS}/glow-bronze.svg`)} title={imgLabel(`${ASSETS}/glow-bronze.svg`)}
           width={1100}
           height={1100}
           className="its-glow-pulse absolute top-[-420px] left-[calc(50%-80px)] size-[1100px] xl:right-[-300px] xl:left-auto max-w-none"
         />
         <Image
           src={`${ASSETS}/glow-deep.svg`}
-          alt="Glow deep"
-          title="Glow deep"
+          alt={imgLabel(`${ASSETS}/glow-deep.svg`)} title={imgLabel(`${ASSETS}/glow-deep.svg`)}
           width={900}
           height={900}
           className="absolute top-[420px] left-[calc(50%-1100px)] size-[900px] xl:left-[-380px] max-w-none"
@@ -359,8 +352,7 @@ export default function HeroSection() {
           <div className="flex size-[760px] flex-none rotate-8 items-center justify-center">
             <Image
               src={`${ASSETS}/star-motif.svg`}
-              alt="Star motif"
-              title="Star motif"
+              alt={imgLabel(`${ASSETS}/star-motif.svg`)} title={imgLabel(`${ASSETS}/star-motif.svg`)}
               width={634}
               height={606}
               className="its-spin-slow h-[605.118px] w-[633.117px] max-w-none -translate-y-[28.6px]"

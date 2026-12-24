@@ -1,8 +1,8 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { faq as landingFaq } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
-import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { useState } from "react";
 

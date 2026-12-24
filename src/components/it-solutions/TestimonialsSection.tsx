@@ -126,7 +126,7 @@ function SideQuote({ testimonial }: { testimonial: Testimonial }) {
     <figure className="flex flex-1 flex-col items-start gap-[18px] rounded-[24px] border border-[#e9e0d5] bg-white p-6 sm:p-8">
       <Image
         src={`${ASSETS}/quote-stars.svg`}
-        alt="5 out of 5 stars"
+        alt="5 out of 5 stars" title="5 out of 5 stars"
         width={82}
         height={14}
         className="shrink-0"
@@ -183,7 +183,7 @@ export default function TestimonialsSection() {
             <div className="flex shrink-0 items-center gap-[14px] rounded-[18px] border border-[#e9e0d5] bg-white px-5 py-[14px]">
               <Image
                 src={`${ASSETS}/rating-stars.svg`}
-                alt="5 out of 5 stars"
+                alt="5 out of 5 stars" title="5 out of 5 stars"
                 width={92}
                 height={16}
                 className="shrink-0"

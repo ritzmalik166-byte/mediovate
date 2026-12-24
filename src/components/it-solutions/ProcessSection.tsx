@@ -1,5 +1,5 @@
-import { process } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { process } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 

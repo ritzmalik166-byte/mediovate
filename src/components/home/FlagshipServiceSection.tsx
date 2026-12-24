@@ -170,8 +170,7 @@ export default function FlagshipServiceSection() {
             <div className="relative aspect-[1667/1250] w-full shrink-0 overflow-hidden rounded-[20px] max-md:mx-auto max-md:max-w-[560px] lg:aspect-auto lg:h-[220px] lg:max-w-none xl:h-[280px]">
               <Image
                 src="/assets/Home/website other parts-02.jpg"
-                alt="Influencer creating content for a brand campaign"
-                title="Influencer creating content for a brand campaign"
+                alt="Influencer creating content for a brand campaign" title="Influencer creating content for a brand campaign"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 50vw, 420px"

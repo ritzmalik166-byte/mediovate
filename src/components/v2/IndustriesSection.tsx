@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { INDUSTRIES_DATA, type IndustryTile } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -17,7 +18,7 @@ function IndustryCard({
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
           src={tile.image}
-          alt=""
+          alt={imgLabel(tile.image)} title={imgLabel(tile.image)}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover object-[center_25%] transition-transform duration-500 ease-out group-hover:scale-[1.05]"

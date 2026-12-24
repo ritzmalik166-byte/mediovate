@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useState } from "react";
 import { FAQ_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -72,7 +73,7 @@ export default function FaqSection() {
                     >
                       <img
                         src={isOpen ? FAQ_DATA.minusIcon : FAQ_DATA.plusIcon}
-                        alt=""
+                        alt={imgLabel(isOpen ? FAQ_DATA.minusIcon : FAQ_DATA.plusIcon)} title={imgLabel(isOpen ? FAQ_DATA.minusIcon : FAQ_DATA.plusIcon)}
                         width={16}
                         height={16}
                         className="size-[16px] object-contain"

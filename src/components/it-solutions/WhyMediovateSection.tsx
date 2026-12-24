@@ -1,5 +1,5 @@
-import { why } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { why } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
 
@@ -143,7 +143,7 @@ export default function WhyMediovateSection() {
             <div className="relative flex h-[420px] w-full shrink-0 flex-col justify-end overflow-hidden rounded-[24px] p-4 sm:h-[480px] sm:p-6 xl:h-auto xl:min-h-[556px] xl:w-[380px]">
               <Image
                 src={`${ASSETS}/team-image.png`}
-                alt="Two colleagues celebrating with a high five in the office"
+                alt="Two colleagues celebrating with a high five in the office" title="Two colleagues celebrating with a high five in the office"
                 fill
                 sizes="(min-width: 1280px) 380px, 100vw"
                 className="object-cover"

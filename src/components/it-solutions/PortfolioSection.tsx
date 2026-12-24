@@ -1,7 +1,7 @@
 "use client";
 
-import { portfolio } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
+import { portfolio } from "@/data/itLanding";
 import { useState } from "react";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";

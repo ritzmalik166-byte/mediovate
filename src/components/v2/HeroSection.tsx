@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HERO_DATA, NAV_ITEMS } from "@/data/v2/homepage";
@@ -78,7 +79,7 @@ export default function HeroSection() {
       >
         <Image
           src={HERO_DATA.backgroundImage}
-          alt=""
+          alt={imgLabel(HERO_DATA.backgroundImage)} title={imgLabel(HERO_DATA.backgroundImage)}
           fill
           priority
           sizes="100vw"
@@ -104,7 +105,7 @@ export default function HeroSection() {
       >
         <img
           src={HERO_DATA.centreShadeMotif}
-          alt=""
+          alt={imgLabel(HERO_DATA.centreShadeMotif)} title={imgLabel(HERO_DATA.centreShadeMotif)}
           className="block size-full object-contain"
         />
       </div>
@@ -130,7 +131,7 @@ export default function HeroSection() {
           >
             <img
               src={HERO_DATA.logo.src}
-              alt={HERO_DATA.logo.alt}
+              alt={HERO_DATA.logo.alt} title={HERO_DATA.logo.alt}
               width={164}
               height={27}
               className="block size-full object-contain"
@@ -195,7 +196,15 @@ export default function HeroSection() {
                           ? "/assets/figma/icons/chevron-down-white.svg"
                           : "/assets/figma/icons/chevron-down-muted.svg"
                       }
-                      alt=""
+                      alt={imgLabel(
+                        isHighlighted
+                          ? "/assets/figma/icons/chevron-down-white.svg"
+                          : "/assets/figma/icons/chevron-down-muted.svg"
+                      )} title={imgLabel(
+                        isHighlighted
+                          ? "/assets/figma/icons/chevron-down-white.svg"
+                          : "/assets/figma/icons/chevron-down-muted.svg"
+                      )}
                       width={14}
                       height={14}
                       className={`size-[14px] shrink-0 transition-transform duration-200 ${
@@ -237,7 +246,7 @@ export default function HeroSection() {
               <span className="relative block size-[16px] shrink-0">
                 <img
                   src={HERO_DATA.headerCta.icon}
-                  alt=""
+                  alt={imgLabel(HERO_DATA.headerCta.icon)} title={imgLabel(HERO_DATA.headerCta.icon)}
                   width={14}
                   height={14}
                   className="absolute inset-[8.33%_12.5%_12.5%_12.5%] block size-[80%] object-contain"
@@ -304,7 +313,7 @@ export default function HeroSection() {
               >
                 <img
                   src={HERO_DATA.headerCta.icon}
-                  alt=""
+                  alt={imgLabel(HERO_DATA.headerCta.icon)} title={imgLabel(HERO_DATA.headerCta.icon)}
                   width={15}
                   height={15}
                   className="size-[15px] object-contain"
@@ -347,7 +356,7 @@ export default function HeroSection() {
               <span className="flex size-[40px] shrink-0 items-center justify-center rounded-[999px] bg-white transition-transform duration-300 group-hover:rotate-12 group-hover:scale-105">
                 <img
                   src={HERO_DATA.primaryCta.icon}
-                  alt=""
+                  alt={imgLabel(HERO_DATA.primaryCta.icon)} title={imgLabel(HERO_DATA.primaryCta.icon)}
                   width={18}
                   height={18}
                   className="size-[18px] object-contain"

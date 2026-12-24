@@ -109,8 +109,7 @@ function FeatureCardPair({
       <div className="relative h-[292px] w-[380px] overflow-hidden rounded-[20px] bg-[#FDF1E3]">
         <Image
           src={image}
-          alt={imageAlt}
-          title={imageAlt}
+          alt={imageAlt} title={imageAlt}
           fill
           className="object-cover object-center"
           sizes="380px"
@@ -147,8 +146,7 @@ function MobileFeatureCard({
         <div className="relative aspect-[1667/1281] w-full overflow-hidden bg-[#FDF1E3]">
           <Image
             src={image}
-            alt={imageAlt}
-            title={imageAlt}
+            alt={imageAlt} title={imageAlt}
             fill
             className="object-cover object-center"
             sizes="(max-width: 768px) 560px, 380px"
@@ -184,8 +182,7 @@ function TabletFeatureCard({
       <div className="relative aspect-[1667/1281] w-full overflow-hidden bg-[#FDF1E3]">
         <Image
           src={image}
-          alt={imageAlt}
-          title={imageAlt}
+          alt={imageAlt} title={imageAlt}
           fill
           className="object-cover object-center"
           sizes="(max-width: 1024px) 50vw, 380px"

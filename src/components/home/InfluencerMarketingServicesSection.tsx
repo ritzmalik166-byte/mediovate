@@ -284,8 +284,7 @@ export default function InfluencerMarketingServicesSection() {
             <div className="relative aspect-[417/547] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#f5f0ea] max-lg:mx-auto max-lg:max-w-[640px] md:rounded-[16px] lg:mx-0 lg:w-[min(100%,300px)] lg:max-w-none lg:rounded-[16px] xl:aspect-auto xl:h-[547px] xl:w-[417px] xl:rounded-none">
               <Image
                 src={activeService.image}
-                alt={activeService.title}
-                title={activeService.title}
+                alt={activeService.title} title={activeService.title}
                 fill
                 className={`object-cover ${
                   isImageTransitioning
@@ -297,8 +296,7 @@ export default function InfluencerMarketingServicesSection() {
               {outgoingImageIndex !== null ? (
                 <Image
                   src={services[outgoingImageIndex].image}
-                  alt={services[outgoingImageIndex].title}
-                  title={services[outgoingImageIndex].title}
+                  alt={services[outgoingImageIndex].title} title={services[outgoingImageIndex].title}
                   fill
                   sizes="(max-width: 1024px) 640px, 300px, 417px"
                   className="z-10 object-cover animate-[dm-image-fade-out_0.5s_ease-out_forwards]"

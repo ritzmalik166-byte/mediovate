@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useState } from "react";
 import { TESTIMONIALS_DATA } from "@/data/v2/homepage";
 import Reveal from "./Reveal";
@@ -45,7 +46,7 @@ export default function TestimonialsSection() {
             <div className="flex shrink-0 items-center gap-[14px] rounded-[18px] border border-[#e3e8f2] bg-white px-[20px] py-[14px]">
               <img
                 src={ratingBadge.starsIcon}
-                alt="5 out of 5 stars"
+                alt="5 out of 5 stars" title="5 out of 5 stars"
                 width={92}
                 height={16}
                 className="h-[16px] w-[92px] shrink-0 object-contain"
@@ -73,7 +74,7 @@ export default function TestimonialsSection() {
               >
                 <img
                   src={TESTIMONIALS_DATA.featuredStarMotif}
-                  alt=""
+                  alt={imgLabel(TESTIMONIALS_DATA.featuredStarMotif)} title={imgLabel(TESTIMONIALS_DATA.featuredStarMotif)}
                   className="block size-full object-contain"
                 />
               </div>
@@ -115,7 +116,7 @@ export default function TestimonialsSection() {
                   <span className="flex size-[30px] items-center justify-center rounded-[999px] bg-[#1a69fd]">
                     <img
                       src={TESTIMONIALS_DATA.playIcon}
-                      alt=""
+                      alt={imgLabel(TESTIMONIALS_DATA.playIcon)} title={imgLabel(TESTIMONIALS_DATA.playIcon)}
                       width={14}
                       height={14}
                       className="size-[14px] object-contain"
@@ -137,7 +138,7 @@ export default function TestimonialsSection() {
                 >
                   <img
                     src={TESTIMONIALS_DATA.sideStarsIcon}
-                    alt="5 out of 5 stars"
+                    alt="5 out of 5 stars" title="5 out of 5 stars"
                     width={82}
                     height={14}
                     className="h-[14px] w-[82px] shrink-0 object-contain"
@@ -213,7 +214,7 @@ export default function TestimonialsSection() {
             >
               <img
                 src={TESTIMONIALS_DATA.prevIcon}
-                alt=""
+                alt={imgLabel(TESTIMONIALS_DATA.prevIcon)} title={imgLabel(TESTIMONIALS_DATA.prevIcon)}
                 width={18}
                 height={18}
                 className="size-[18px] object-contain"
@@ -228,7 +229,7 @@ export default function TestimonialsSection() {
             >
               <img
                 src={TESTIMONIALS_DATA.nextIcon}
-                alt=""
+                alt={imgLabel(TESTIMONIALS_DATA.nextIcon)} title={imgLabel(TESTIMONIALS_DATA.nextIcon)}
                 width={18}
                 height={18}
                 className="size-[18px] object-contain"

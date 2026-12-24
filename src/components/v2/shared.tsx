@@ -1,3 +1,4 @@
+import { imgLabel } from "@/lib/imgLabel";
 import type { ReactNode } from "react";
 
 export function SectionEyebrow({
@@ -16,7 +17,7 @@ export function SectionEyebrow({
       <span className="relative block size-[12px] shrink-0" aria-hidden="true">
         <img
           src="/assets/figma/motifs/eyebrow-star.svg"
-          alt=""
+          alt={imgLabel("/assets/figma/motifs/eyebrow-star.svg")} title={imgLabel("/assets/figma/motifs/eyebrow-star.svg")}
           width={12}
           height={11}
           className="block size-full object-contain"
@@ -53,14 +54,14 @@ export function FigmaIconBox({
           <span className={`absolute ${insetClass}`}>
             <img
               src={src}
-              alt={alt}
+              alt={alt} title={alt}
               className="block size-full object-contain"
             />
           </span>
         ) : (
           <img
             src={src}
-            alt={alt}
+            alt={alt} title={alt}
             className="block size-full object-contain"
           />
         )}

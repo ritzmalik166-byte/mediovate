@@ -1,5 +1,6 @@
 "use client";
 
+import { imgLabel } from "@/lib/imgLabel";
 import { useState, type FormEvent } from "react";
 import { FOOTER_DATA } from "@/data/v2/homepage";
 
@@ -31,7 +32,7 @@ export default function FooterSection() {
             >
               <img
                 src={FOOTER_DATA.logo.src}
-                alt={FOOTER_DATA.logo.alt}
+                alt={FOOTER_DATA.logo.alt} title={FOOTER_DATA.logo.alt}
                 width={180}
                 height={30}
                 className="block size-full object-contain"
@@ -52,7 +53,7 @@ export default function FooterSection() {
                 >
                   <img
                     src={item.icon}
-                    alt=""
+                    alt={imgLabel(item.icon)} title={imgLabel(item.icon)}
                     width={18}
                     height={18}
                     className="size-[18px] object-contain"

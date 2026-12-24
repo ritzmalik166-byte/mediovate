@@ -13,14 +13,12 @@ export default function HeroSection() {
         src="/assets/Home/banner-06 (2).jpg"
         fill
         sizes="(max-width: 768px) 100vw, 50vw"
-        alt="Mediovate influencer marketing agency hero background"
-        title="Mediovate influencer marketing agency hero background"
+        alt="Mediovate influencer marketing agency hero background" title="Mediovate influencer marketing agency hero background"
         className="object-cover object-center"
       />
       <Image
         src="/assets/Home/mediovate hero banner.jpg"
-        alt="Mediovate creative influencer marketing agency hero banner"
-        title="Mediovate creative influencer marketing agency hero banner"
+        alt="Mediovate creative influencer marketing agency hero banner" title="Mediovate creative influencer marketing agency hero banner"
         fill
         priority
         className="hidden object-cover object-right-bottom lg:block"
