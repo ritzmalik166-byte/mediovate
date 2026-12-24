@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_METADATA } from "@/data/v2/homepage";
 import "./v2.css";
 
@@ -10,10 +11,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: [
+    { path: "../../fonts/inter-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "../../fonts/inter-latin-ext.woff2", weight: "100 900", style: "normal" },
+  ],
   display: "swap",
 });
 
