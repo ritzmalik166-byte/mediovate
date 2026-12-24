@@ -168,7 +168,7 @@ function SolutionCard({ solution }: { solution: Solution }) {
 export default function SolutionsSection() {
   return (
     <section id="solutions" className="bg-[#faf6f0]">
-      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="its-container">
         <div className="flex flex-col gap-12 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-20 xl:py-[120px]">
           {/* Left column */}
           <div className="flex w-full flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[320px] lg:shrink-0 xl:w-[380px] xl:gap-7">

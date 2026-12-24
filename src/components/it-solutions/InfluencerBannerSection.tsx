@@ -24,7 +24,7 @@ export default function InfluencerBannerSection() {
       aria-labelledby="influencer-banner-title"
       className="relative isolate flex min-h-full overflow-hidden bg-[#15110d]"
     >
-      <div className="relative mx-auto flex w-full flex-1 px-5 pt-[124px] pb-20 sm:px-8 md:pt-[140px] lg:px-12 xl:px-[120px] xl:pt-[150px] xl:pb-24">
+      <div className="its-container-full relative flex flex-1 pt-[124px] pb-20 md:pt-[140px] xl:pt-[150px] xl:pb-24">
         {/* Hero artwork from mediovate.in */}
         <Image
           src={`${HOME}/mediovate hero banner.jpg`}

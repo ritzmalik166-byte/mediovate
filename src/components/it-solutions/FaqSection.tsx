@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const ASSETS = "/assets/it-solutions/faq";
 
-type Faq = { question: string; answer: string };
+export type Faq = { question: string; answer: string };
 
 /* The first answer is verbatim from the design. The remaining answers are
    draft copy and should be reviewed by the site owner before launch. */
@@ -158,12 +158,12 @@ function FaqItem({
   );
 }
 
-export default function FaqSection() {
+export default function FaqSection({ faqs = FAQS }: { faqs?: Faq[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section id="faq" className="bg-white">
-      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="its-container">
         <div className="flex flex-col gap-10 py-16 md:py-20 lg:flex-row lg:items-start lg:gap-12 xl:gap-20 xl:py-[120px]">
           <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0 xl:w-[400px]">
             <Eyebrow>FAQ</Eyebrow>
@@ -186,7 +186,7 @@ export default function FaqSection() {
           </div>
 
           <ul className="flex min-w-0 flex-1 flex-col gap-3">
-            {FAQS.map((faq, index) => (
+            {faqs.map((faq, index) => (
               <FaqItem
                 key={faq.question}
                 faq={faq}

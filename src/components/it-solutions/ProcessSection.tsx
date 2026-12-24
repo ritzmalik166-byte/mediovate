@@ -72,7 +72,7 @@ export default function ProcessSection() {
       id="process"
       className="relative w-full overflow-hidden bg-[#15110d]"
     >
-      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="relative its-container">
         {/* Glow ellipse */}
         <Image
           src={`${ASSETS}/glow-ellipse.svg`}

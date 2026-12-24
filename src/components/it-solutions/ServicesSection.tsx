@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const ASSETS = "/assets/it-solutions/services";
 
@@ -32,7 +33,7 @@ const FEATURED_SERVICES: FeaturedService[] = [
       "We build iOS, Android and cross-platform apps that load quickly, feel natural on every device and are ready for app store approval.",
     chips: ["iOS", "Android", "Flutter", "React Native"],
     linkLabel: "Explore mobile app development",
-    href: "#services",
+    href: "/it-solutions/services/mobile-app-development",
     icon: {
       src: `${ASSETS}/icon-smartphone.svg`,
       width: 15.1667,
@@ -48,7 +49,7 @@ const FEATURED_SERVICES: FeaturedService[] = [
       "From company websites to data-heavy web applications, we write clean, scalable code with React, Angular, Node.js, Python and other proven frameworks.",
     chips: ["Website development", "Web applications", "ReactJS", "Node.js"],
     linkLabel: "Explore web development",
-    href: "#services",
+    href: "/it-solutions/services/web-development",
     icon: { src: `${ASSETS}/icon-code-xml.svg`, width: 26, height: 26 },
     image: `${ASSETS}/web-development.png`,
   },
@@ -62,7 +63,7 @@ const SERVICES: Service[] = [
       "We set up online stores, marketplaces and content platforms that your team can update without calling a developer for every change.",
     chips: ["Shopify", "Magento", "WordPress", "Marketplaces"],
     linkLabel: "Explore e-commerce development",
-    href: "#services",
+    href: "/it-solutions/services/ecommerce-cms-development",
     icon: {
       src: `${ASSETS}/icon-shopping-cart.svg`,
       width: 23.7792,
@@ -76,7 +77,7 @@ const SERVICES: Service[] = [
       "When ready-made tools stop fitting your process, we build CRM, ERP, SaaS and other business software that matches how your team actually works.",
     chips: ["Enterprise software", "CRM", "ERP", "SaaS products"],
     linkLabel: "Explore custom software",
-    href: "#services",
+    href: "/it-solutions/services/custom-software-development",
     icon: {
       src: `${ASSETS}/icon-blocks.svg`,
       width: 23.8333,
@@ -90,7 +91,7 @@ const SERVICES: Service[] = [
       "We bring AI chatbots, voice agents, cloud infrastructure and automated testing into products that need to do more with less manual effort.",
     chips: ["AI development", "AI chatbots", "AWS cloud", "Selenium testing"],
     linkLabel: "Explore emerging technologies",
-    href: "#ai",
+    href: "/it-solutions/services/emerging-technologies",
     icon: { src: `${ASSETS}/icon-cpu.svg`, width: 23.8333, height: 23.8333 },
   },
   {
@@ -100,7 +101,7 @@ const SERVICES: Service[] = [
       "We match your brand with the right creators on Instagram, YouTube and LinkedIn, then run the campaign end to end, from briefs and contracts to content approval and results reporting.",
     chips: ["Instagram", "YouTube", "Creator campaigns", "UGC content"],
     linkLabel: "Explore influencer marketing",
-    href: "#influencer",
+    href: "/it-solutions/services/influencer-marketing",
     icon: {
       src: `${ASSETS}/icon-megaphone.svg`,
       width: 23.8333,
@@ -191,7 +192,7 @@ function ExploreLink({
   className: string;
 }) {
   return (
-    <a
+    <Link
       href={href}
       className={`group/link inline-flex min-h-[44px] items-center gap-[8px] rounded-[6px] font-jakarta text-[15px] font-semibold leading-[1.5] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 xl:min-h-0 ${className}`}
     >
@@ -202,7 +203,7 @@ function ExploreLink({
       >
         →
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -326,7 +327,7 @@ function ServiceCard({
 export default function ServicesSection() {
   return (
     <section id="services" className="w-full bg-white">
-      <div className="mx-auto w-full px-5 py-16 sm:px-8 md:py-20 lg:px-12 xl:px-[120px] xl:py-[120px]">
+      <div className="its-container py-16 md:py-20 xl:py-[120px]">
         <div className="flex flex-col gap-10 md:gap-12 xl:gap-[64px]">
           {/* Header row */}
           <div className="flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
@@ -346,13 +347,13 @@ export default function ServicesSection() {
                 platform, our team handles design, development, testing and
                 launch under one roof.
               </p>
-              <a
-                href="#services"
+              <Link
+                href="/it-solutions/services"
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-[28px] py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
               >
                 <span>View all services</span>
                 <span aria-hidden>→</span>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -391,13 +392,13 @@ export default function ServicesSection() {
                 reliable.
               </p>
             </div>
-            <a
+            <Link
               href="#solutions"
               className="inline-flex max-w-full shrink-0 items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-6 py-[17px] text-center font-jakarta text-[15px] font-semibold leading-[1.5] text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e] sm:px-[28px] sm:text-[16px]"
             >
               <span>See research software solutions</span>
               <span aria-hidden>→</span>
-            </a>
+            </Link>
             {/* Decorative star motif: 220px box at right 120px / top -60px in the 1200px frame */}
             <span
               className="pointer-events-none absolute right-[-40px] top-[-60px] block size-[220px] lg:right-[120px]"

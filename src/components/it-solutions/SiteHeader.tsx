@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -10,6 +11,7 @@ import {
   type MouseEvent,
   type PointerEvent,
 } from "react";
+import { IT_SERVICE_CATEGORIES, categoryHref } from "@/data/itServices";
 import ServicesMegaMenu, { SERVICES_MENU_ID } from "./ServicesMegaMenu";
 
 const ASSETS = "/assets/it-solutions/hero";
@@ -24,7 +26,7 @@ const NAV_ITEMS = [
   { label: "Why Mediovate", id: "why-mediovate" },
 ] as const;
 
-const CONTAINER = "mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]";
+const CONTAINER = "its-container-full";
 
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -189,8 +191,8 @@ export default function SiteHeader() {
       }`}
     >
       <div className={`${CONTAINER} relative flex items-center justify-between`}>
-        <a
-          href="#top"
+        <Link
+          href="/it-solutions#top"
           className="relative block shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c49a6c]"
           onClick={() => setMenuOpen(false)}
         >
@@ -202,7 +204,7 @@ export default function SiteHeader() {
             priority
             className="h-[27.837px] w-[168px]"
           />
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary"
@@ -216,10 +218,10 @@ export default function SiteHeader() {
               ? `${MENU_ASSETS}/chevron-up.svg`
               : `${ASSETS}/${active ? "chevron-down-active" : "chevron-down"}.svg`;
             return (
-              <a
+              <Link
                 key={item.id}
                 ref={isMega ? triggerRef : undefined}
-                href={`#${item.id}`}
+                href={`/it-solutions#${item.id}`}
                 aria-current={active ? "location" : undefined}
                 {...(isMega
                   ? {
@@ -250,18 +252,18 @@ export default function SiteHeader() {
                   height={14}
                   className="size-[14px]"
                 />
-              </a>
+              </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
+          <Link
             href="#contact"
             className="hidden rounded-full bg-[#c49a6c] px-[20px] py-[12px] font-jakarta text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:block"
           >
             Get a free consultation
-          </a>
+          </Link>
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -309,22 +311,38 @@ export default function SiteHeader() {
           className={`${CONTAINER} flex max-h-[calc(100dvh-72px)] flex-col gap-1 overflow-y-auto pt-4 pb-6`}
         >
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.id}
-              href={`#${item.id}`}
+              href={`/it-solutions#${item.id}`}
               onClick={() => setMenuOpen(false)}
               className="flex min-h-12 items-center rounded-[12px] px-4 font-inter text-[16px] leading-[1.5] font-medium text-[#d8cec4] transition-colors hover:bg-[#ffffff1a] hover:text-white"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
-          <a
+          <p className="mt-4 px-4 font-inter text-[12px] font-semibold tracking-[1.4px] text-[#a8998b] uppercase">
+            Our services
+          </p>
+          <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            {IT_SERVICE_CATEGORIES.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={categoryHref(category)}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex min-h-11 items-center rounded-[12px] px-4 font-inter text-[15px] leading-[1.4] text-[#d8cec4] transition-colors hover:bg-[#ffffff1a] hover:text-white"
+                >
+                  {category.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
             href="#contact"
             onClick={() => setMenuOpen(false)}
             className="mt-3 flex min-h-12 items-center justify-center rounded-full bg-[#c49a6c] px-[20px] font-jakarta text-[15px] leading-[1.5] font-semibold text-[#15110d] transition-colors hover:bg-[#d9b88e]"
           >
             Get a free consultation
-          </a>
+          </Link>
         </nav>
       </div>
     </header>

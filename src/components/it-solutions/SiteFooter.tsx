@@ -1,4 +1,6 @@
+import { IT_SERVICE_CATEGORIES, categoryHref } from "@/data/itServices";
 import Image from "next/image";
+import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
 
 const ASSETS = "/assets/it-solutions/footer";
@@ -28,14 +30,10 @@ const CONTACT_ITEMS: FooterLink[] = [
 const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Services",
-    links: [
-      "Mobile App Development",
-      "Web Development",
-      "E-commerce and CMS Development",
-      "Custom Software Development",
-      "Emerging Technologies",
-      "Influencer Marketing",
-    ].map((label) => ({ label, href: "#services" })),
+    links: IT_SERVICE_CATEGORIES.map((category) => ({
+      label: category.title,
+      href: categoryHref(category),
+    })),
   },
   {
     title: "Solutions",
@@ -46,7 +44,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       "Business Process Automation",
       "Custom Software Solutions",
       "SaaS Solutions",
-    ].map((label) => ({ label, href: "#solutions" })),
+    ].map((label) => ({ label, href: "/it-solutions#solutions" })),
   },
   {
     title: "Industries",
@@ -58,16 +56,16 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       "Finance and Banking",
       "Travel and Hospitality",
       "Manufacturing",
-    ].map((label) => ({ label, href: "#industries" })),
+    ].map((label) => ({ label, href: "/it-solutions#industries" })),
   },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "#why-mediovate" },
-      { label: "Our Development Process", href: "#process" },
-      { label: "Portfolio", href: "#portfolio" },
-      { label: "Case Studies", href: "#portfolio" },
-      { label: "Technology Stack", href: "#technology" },
+      { label: "About Us", href: "/it-solutions#why-mediovate" },
+      { label: "Our Development Process", href: "/it-solutions#process" },
+      { label: "Portfolio", href: "/it-solutions#portfolio" },
+      { label: "Case Studies", href: "/it-solutions#portfolio" },
+      { label: "Technology Stack", href: "/it-solutions#technology" },
       { label: "[Careers]", href: "#" },
       { label: "[Blog]", href: "#" },
       { label: "Contact Us", href: "#contact" },
@@ -88,7 +86,7 @@ const columnItemClassName =
 export default function SiteFooter() {
   return (
     <footer className="bg-[#0e0b09]">
-      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="its-container">
         <div className="flex flex-col items-start gap-10 pb-8 pt-14 md:gap-12 xl:gap-[56px] xl:pb-[40px] xl:pt-[80px]">
           {/* Top */}
           <div className="flex w-full flex-col items-start gap-10 lg:flex-row lg:justify-between">
@@ -108,7 +106,7 @@ export default function SiteFooter() {
               <ul className="flex flex-wrap items-start gap-[10px]">
                 {SOCIAL_LINKS.map((social) => (
                   <li key={social.label}>
-                    <a
+                    <Link
                       href={social.href}
                       aria-label={social.label}
                       className="flex size-[44px] items-center justify-center rounded-[999px] border border-[#ffffff24] transition-colors hover:border-[#c49a6c] hover:bg-[#ffffff14] focus-visible:border-[#c49a6c] focus-visible:bg-[#ffffff14] focus-visible:outline-none md:size-[40px]"
@@ -121,7 +119,7 @@ export default function SiteFooter() {
                         height={18}
                         className="block size-[18px]"
                       />
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -154,12 +152,12 @@ export default function SiteFooter() {
                   {column.links.map((link) => (
                     <li key={link.label} className="w-full">
                       {link.href ? (
-                        <a
+                        <Link
                           href={link.href}
                           className={`${columnItemClassName} break-words transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-none`}
                         >
                           {link.label}
-                        </a>
+                        </Link>
                       ) : (
                         <span className={`${columnItemClassName} break-words`}>
                           {link.label}
@@ -178,12 +176,12 @@ export default function SiteFooter() {
             <ul className="flex flex-wrap items-start gap-x-[24px]">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="flex min-h-[44px] items-center transition-colors hover:text-[#d9b88e] focus-visible:text-[#d9b88e] focus-visible:outline-none sm:min-h-0"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

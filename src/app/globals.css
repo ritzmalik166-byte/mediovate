@@ -47,6 +47,34 @@ body {
   padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
+/* IT solutions page container (same pattern as new-rmw): full width,
+   one consistent side gutter that steps up with the screen size. */
+@utility its-container {
+  width: 100%;
+  padding-inline: var(--its-gutter);
+}
+
+@utility its-container-full {
+  width: 100%;
+  padding-inline: var(--its-gutter);
+}
+
+:root {
+  --its-gutter: 20px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --its-gutter: 40px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --its-gutter: 64px;
+  }
+}
+
 @media (min-width: 1366px) {
   .section-container {
     padding-inline: 2.5rem;

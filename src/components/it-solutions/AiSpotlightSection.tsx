@@ -221,7 +221,7 @@ export default function AiSpotlightSection() {
         className="pointer-events-none absolute -left-[300px] -top-[300px] size-[900px] max-w-none"
       />
 
-      <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="relative its-container">
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-14 xl:py-[120px]">
           {/* Top */}
           <div className="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-12 xl:gap-16">

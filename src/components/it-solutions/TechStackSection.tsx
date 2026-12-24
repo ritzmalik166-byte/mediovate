@@ -265,7 +265,7 @@ export default function TechStackSection() {
 
   return (
     <section id="technology" className="w-full bg-[#faf6f0]">
-      <div className="mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-[120px]">
+      <div className="its-container">
         <div className="flex flex-col gap-10 py-16 md:gap-12 md:py-20 xl:gap-16 xl:py-[120px]">
           {/* Header row */}
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">

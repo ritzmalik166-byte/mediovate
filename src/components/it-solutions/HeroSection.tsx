@@ -365,7 +365,7 @@ export default function HeroSection() {
         aria-hidden
       />
 
-      <div className="relative mx-auto flex w-full flex-col gap-12 px-5 pt-[124px] pb-14 sm:px-8 md:pt-[140px] lg:px-12 xl:flex-row xl:items-start xl:justify-between xl:gap-5 xl:px-[120px] xl:pt-[176px] xl:pb-10 min-[90rem]:pb-[3px]">
+      <div className="its-container-full relative flex flex-col gap-12 pt-[124px] pb-14 md:pt-[140px] xl:flex-row xl:items-start xl:justify-between xl:gap-5 xl:pt-[176px] xl:pb-10 min-[90rem]:pb-[3px]">
         <div className="flex w-full min-w-0 flex-col items-start gap-6 xl:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:w-[660px] min-[90rem]:flex-none">
           <div
             className="its-hero-in flex max-w-full items-center gap-[10px] rounded-full border border-[#ffffff1f] bg-[#ffffff0f] py-[8px] pr-[16px] pl-[8px]"
