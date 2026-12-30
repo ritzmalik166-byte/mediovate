@@ -1,4 +1,5 @@
 import { imgLabel } from "@/lib/imgLabel";
+import { SERVICES_BASE } from "@/data/itServices";
 import { services } from "@/data/itLanding";
 import AccentTitle from "./AccentTitle";
 import Image from "next/image";
@@ -31,14 +32,14 @@ type FeaturedService = Service & {
 
 function serviceCopy(index: number) {
   const item = services.items[index];
-  const [description, ...rest] = item.intro.join(" ").split(/(?<=\.) /);
+  const [description, ...rest] = item.intro.join(" ").split(/(?<=[.?]) /);
   return {
     title: item.title,
     description,
     details: rest.join(" "),
     includes: item.includes,
     linkLabel: item.cta,
-    href: "/it-solutions/services/" + item.slug,
+    href: SERVICES_BASE + "/" + item.slug,
   };
 }
 
@@ -105,16 +106,6 @@ const SERVICES: Service[] = [
     ...serviceCopy(4),
     chips: ["AI development", "AI chatbots", "AWS cloud", "Selenium testing"],
     icon: { src: `${ASSETS}/icon-cpu.svg`, width: 23.8333, height: 23.8333 },
-  },
-  {
-    number: "06",
-    ...serviceCopy(6),
-    chips: ["Instagram", "YouTube", "Creator campaigns", "UGC content"],
-    icon: {
-      src: `${ASSETS}/icon-megaphone.svg`,
-      width: 23.8333,
-      height: 23.8333,
-    },
   },
 ];
 
@@ -223,7 +214,7 @@ function FeaturedCard({ service }: { service: FeaturedService }) {
         dark ? "bg-[#15110d] text-white" : "border border-[#e6d3bd] bg-[#f3e9dd]"
       }`}
     >
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-[18px] p-6 sm:p-[36px]">
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-[18px] p-6 sm:p-[36px] xl:pr-4">
         <div className="flex w-full items-center justify-between">
           <IconTile
             icon={service.icon}
@@ -276,7 +267,7 @@ function FeaturedCard({ service }: { service: FeaturedService }) {
           }
         />
       </div>
-      <div className="relative h-[220px] w-full shrink-0 sm:h-auto sm:w-[min(40%,250px)] sm:self-stretch">
+      <div className="relative h-[220px] w-full shrink-0 sm:h-auto sm:w-[min(42%,250px)] sm:self-stretch">
         <Image
           src={service.image}
           alt={imgLabel(service.image)} title={imgLabel(service.image)}
@@ -352,7 +343,7 @@ export default function ServicesSection() {
                 {services.intro.join(" ")}
               </p>
               <Link title="View all services"
-                href="/it-solutions/services"
+                href={SERVICES_BASE}
                 className="inline-flex items-center gap-[10px] rounded-full border border-[#1c1714] px-[28px] py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#1c1714] transition-colors hover:bg-[#1c1714] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8e6339]"
               >
                 <span>View all services</span>
@@ -368,9 +359,9 @@ export default function ServicesSection() {
                 <FeaturedCard key={service.number} service={service} />
               ))}
             </ul>
-            <ul className="grid grid-cols-1 gap-[20px] md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-[20px] md:grid-cols-2 lg:grid-cols-3">
               {SERVICES.map((service) => (
-                <ServiceCard key={service.number} service={service} />
+                <ServiceCard key={service.number} service={service} className="md:last:col-span-2 lg:last:col-span-1" />
               ))}
             </ul>
           </div>
@@ -391,15 +382,15 @@ export default function ServicesSection() {
                 {cloud.title}
               </h3>
               <p className="w-full max-w-[640px] font-inter text-[15px] font-normal leading-[1.55] text-[#a8998b]">
-                {cloud.intro.join(" ")}
+                {cloud.intro[0]}
               </p>
-              <ul className="flex flex-wrap gap-2 text-xs text-[#e9dfd4]">
+              <details className="text-sm text-[#e9dfd4]"><summary className="cursor-pointer">Our services include</summary><p className="my-3">{cloud.intro[1]}</p><ul className="flex flex-wrap gap-2 text-xs text-[#e9dfd4]">
                 {cloud.includes.map(item => <li className="rounded-full border border-white/20 px-3 py-1" key={item}>{item}</li>)}
-              </ul>
+              </ul></details>
 
             </div>
             <Link title={cloud.cta}
-              href={"/it-solutions/services/" + cloud.slug}
+              href={SERVICES_BASE + "/" + cloud.slug}
               className="inline-flex max-w-full shrink-0 items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-6 py-[17px] text-center font-jakarta text-[15px] font-semibold leading-[1.5] text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e] sm:px-[28px] sm:text-[16px]"
             >
               <span>{cloud.cta}</span>

@@ -161,7 +161,7 @@ function FaqItem({
   );
 }
 
-export default function FaqSection({ faqs = FAQS, landing = false }: { faqs?: Faq[]; landing?: boolean }) {
+export default function FaqSection({ faqs = FAQS, landing = false, heading }: { faqs?: Faq[]; landing?: boolean; heading?: { title: string; accent: string } }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -171,7 +171,7 @@ export default function FaqSection({ faqs = FAQS, landing = false }: { faqs?: Fa
           <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28 lg:w-[340px] lg:shrink-0 xl:w-[400px]">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="font-jakarta text-[34px] font-bold leading-[1.08] tracking-[-1.3px] text-[#1c1714] md:text-[44px] xl:text-[52px]">
-              {landing ? <AccentTitle title={landingFaq.title} accent="Software Development" className="font-instrument text-[1.18em] font-normal italic text-[#8e6339]" /> : <>Frequently asked{" "}
+              {heading ? <AccentTitle title={heading.title} accent={heading.accent} className="font-instrument text-[1.18em] font-normal italic text-[#8e6339]" /> : landing ? <AccentTitle title={landingFaq.title} accent="Software Development" className="font-instrument text-[1.18em] font-normal italic text-[#8e6339]" /> : <>Frequently asked{" "}
               <span className="font-instrument text-[40px] font-normal italic text-[#8e6339] md:text-[52px] xl:text-[62px]">
                 questions
               </span>

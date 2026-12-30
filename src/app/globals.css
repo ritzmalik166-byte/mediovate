@@ -76,7 +76,7 @@ body {
 
 @media (min-width: 1280px) {
   :root {
-    --its-gutter: 64px;
+    --its-gutter: clamp(64px, calc(50vw - 600px), 120px);
   }
 }
 
@@ -625,4 +625,17 @@ html:has([data-its-page]) {
   to {
     background-position: 80px 80px;
   }
+}
+
+/* The desktop reference uses a 1200px content area in a 1440px frame. */
+[data-its-page] :is(#technology-tabs, #portfolio-projects, #process-steps) {
+  scroll-margin-top: 6rem;
+}
+[data-its-page] main :is(h1,h2,h3,summary,a,button) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  [data-its-page] main h2 { font-size: 1.8125rem; }
+  [data-its-page] main h2 .font-instrument { font-size: 1.18em; }
+  [data-its-page] main a.rounded-full { max-width: 100%; padding-inline: 1rem; }
 }

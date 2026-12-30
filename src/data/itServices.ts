@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the IT solutions service catalogue.
  * Drives the mega menu, the homepage service cards, the footer and the
- * inner pages under /it-solutions/services/[category]/[service].
+ * inner pages under /services/[category]/[service].
  *
  * Copy is draft and should be reviewed by the site owner before launch.
  */
@@ -30,7 +30,7 @@ export type ItServiceCategory = {
 };
 
 export const IT_BASE = "/";
-export const SERVICES_BASE = "/it-solutions/services";
+export const SERVICES_BASE = "/services";
 
 const SERVICE_IMG = "/assets/it-solutions/services";
 

@@ -270,7 +270,7 @@ function FloatPill({
 function HeroVisual() {
   return (
     <div
-      className="relative mx-auto h-[calc(650px*var(--s))] w-[calc(640px*var(--s))] shrink-0 [--s:0.5] min-[26.25rem]:[--s:0.6] sm:[--s:0.85] md:[--s:1] xl:mx-0 xl:[--s:0.78] min-[90rem]:[--s:1]"
+      className="relative mx-auto h-[calc(650px*var(--s))] w-[calc(640px*var(--s))] shrink-0 [--s:0.43] min-[22.5rem]:[--s:0.5] min-[26.25rem]:[--s:0.6] sm:[--s:0.85] md:[--s:0.84] lg:mx-0 lg:[--s:0.65] xl:[--s:0.78] min-[90rem]:[--s:1]"
       aria-hidden
     >
       <div className="absolute top-0 left-0 h-[640px] w-[640px] origin-top-left scale-(--s)">
@@ -368,8 +368,8 @@ export default function HeroSection() {
         aria-hidden
       />
 
-      <div className="its-container-full relative flex flex-col gap-12 pt-[124px] pb-14 md:pt-[140px] xl:flex-row xl:items-center xl:justify-between xl:gap-5 xl:pt-[176px] xl:pb-20">
-        <div className="flex w-full min-w-0 flex-col items-start gap-6 xl:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:max-w-[660px]">
+      <div className="its-container-full relative flex flex-col gap-8 pt-[108px] pb-20 md:pt-[140px] lg:flex-row lg:items-start lg:justify-between lg:gap-5 xl:pt-[176px]">
+        <div className="flex w-full min-w-0 flex-col items-start gap-6 lg:flex-1 xl:gap-[28px] xl:pt-[20px] min-[90rem]:max-w-[660px]">
           <div
             className="its-hero-in flex max-w-full items-center gap-[10px] rounded-full border border-[#ffffff1f] bg-[#ffffff0f] py-[8px] pr-[16px] pl-[8px]"
             style={{ "--i": 0 } as CSSProperties}
@@ -384,14 +384,14 @@ export default function HeroSection() {
 
           <h1
             style={{ "--i": 1 } as CSSProperties}
-            className="its-hero-in w-full font-jakarta text-[clamp(1.85rem,9vw,2.5rem)] leading-[1.04] font-bold tracking-[-1.2px] text-white sm:text-[56px] sm:tracking-[-1.68px] xl:text-[56px] xl:tracking-[-1.8px] min-[90rem]:text-[64px] min-[90rem]:tracking-[-2.16px]">
+            className="its-hero-in w-full font-jakarta text-[clamp(1.85rem,9vw,2.5rem)] leading-[1.04] font-bold tracking-[-1.2px] text-white text-pretty sm:text-[48px] sm:tracking-[-1.68px] lg:text-[44px] xl:text-[52px] xl:tracking-[-1.8px] min-[90rem]:text-[58px] min-[90rem]:tracking-[-2.16px]">
                 <AccentTitle title={hero.title} accent="Company in India" className="its-sheen font-instrument text-[1.2222em] font-normal text-[#d9b88e] italic" />
               </h1>
 
           <p
             style={{ "--i": 2 } as CSSProperties}
-            className="its-hero-in w-full max-w-[580px] font-inter text-[16px] leading-[1.6] text-[#c9bdb1] sm:text-[17px]">
-            {hero.intro.join(" ")}
+            className="its-hero-in w-full max-w-[580px] font-inter text-[16px] leading-[1.6] text-[#c9bdb1] sm:text-[17px] xl:text-[18px]">
+            {hero.intro[0]}
           </p>
 
           <div
@@ -428,7 +428,7 @@ export default function HeroSection() {
 
         </div>
 
-        <div className="min-[90rem]:-ml-[20px] max-[360px]:[&>div]:[--s:0.43]">
+        <div className="min-[90rem]:-mr-[80px]">
           <HeroVisual />
         </div>
       </div>

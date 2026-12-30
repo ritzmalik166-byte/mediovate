@@ -2,6 +2,7 @@ import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import AccentTitle from "@/components/it-solutions/AccentTitle";
 import ContactSection from "@/components/it-solutions/ContactSection";
 import EngagementModelsSection from "@/components/it-solutions/EngagementModelsSection";
 import FaqSection from "@/components/it-solutions/FaqSection";
@@ -51,15 +52,21 @@ export function ServiceHero({
   description,
   image,
   chips,
+  ctas,
 }: {
   crumbs: Crumb[];
   eyebrow: string;
   title: string;
+  /** Appended to the title, or highlighted in place if the title contains it. */
   accent?: string;
-  description: string;
+  description: string | string[];
   image?: string;
   chips?: string[];
+  /** Two button labels, both leading to the contact form. */
+  ctas?: string[];
 }) {
+  const accentClass = "font-instrument font-normal italic text-[#d9b88e]";
+  const primaryLabel = ctas?.[0] ?? "Get a free consultation";
   return (
     <section id="top" className="relative overflow-hidden bg-[#15110d]">
       <div
@@ -88,19 +95,25 @@ export function ServiceHero({
           </nav>
           <Eyebrow dark>{eyebrow}</Eyebrow>
           <h1 className="max-w-[760px] font-jakarta text-[36px] font-bold leading-[1.08] tracking-[-1.4px] text-white sm:text-[46px] xl:text-[60px]">
-            {title}
-            {accent && (
+            {accent && title.includes(accent) ? (
+              <AccentTitle title={title} accent={accent} className={accentClass} />
+            ) : (
               <>
-                {" "}
-                <span className="font-instrument font-normal italic text-[#d9b88e]">
-                  {accent}
-                </span>
+                {title}
+                {accent && (
+                  <>
+                    {" "}
+                    <span className={accentClass}>{accent}</span>
+                  </>
+                )}
               </>
             )}
           </h1>
-          <p className="max-w-[600px] font-inter text-[16px] leading-[1.6] text-[#a8998b] sm:text-[18px]">
-            {description}
-          </p>
+          {[description].flat().map((text) => (
+            <p key={text} className="max-w-[600px] font-inter text-[16px] leading-[1.6] text-[#a8998b] sm:text-[18px]">
+              {text}
+            </p>
+          ))}
           {chips && chips.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {chips.map((chip) => (
@@ -114,17 +127,17 @@ export function ServiceHero({
             </ul>
           )}
           <div className="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-            <a title="Get a free consultation"
+            <a title={primaryLabel}
               href="#contact"
               className="inline-flex min-h-12 items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-7 py-[15px] font-jakarta text-[16px] font-semibold text-[#15110d] transition-colors hover:bg-[#d9b88e]"
             >
-              Get a free consultation <span aria-hidden>→</span>
+              {primaryLabel} <span aria-hidden>→</span>
             </a>
-            <Link title="See our work"
-              href={`${IT_BASE}#portfolio`}
+            <Link title={ctas?.[1] ?? "See our work"}
+              href={ctas?.[1] ? "#contact" : `${IT_BASE}#portfolio`}
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#ffffff33] px-7 py-[15px] font-jakarta text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-[#15110d]"
             >
-              See our work
+              {ctas?.[1] ?? "See our work"}
             </Link>
           </div>
         </div>
@@ -363,8 +376,11 @@ export function OtherCategoriesSection({
 export function ServicePageShell({
   children,
   faqs,
+  ownSections = false,
 }: {
   children: ReactNode;
+  /** Set when children already include process, engagement and FAQ sections. */
+  ownSections?: boolean;
   faqs?: { question: string; answer: string }[];
 }) {
   return (
@@ -373,9 +389,13 @@ export function ServicePageShell({
       <SiteHeader />
       <main className="w-full overflow-x-clip">
         {children}
-        <ProcessSection />
-        <EngagementModelsSection />
-        <FaqSection faqs={faqs} />
+        {!ownSections && (
+          <>
+            <ProcessSection />
+            <EngagementModelsSection />
+            <FaqSection faqs={faqs} />
+          </>
+        )}
         <ContactSection />
       </main>
       <SiteFooter />

@@ -1,3 +1,4 @@
+import { services } from "@/data/itLanding";
 import { imgLabel } from "@/lib/imgLabel";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,7 +13,7 @@ const STATS = [
   { value: "End to end", label: "Brief to report" },
 ];
 
-const CHIPS = ["Creator matching", "UGC content", "Campaign reporting"];
+const influencer = services.items[6];
 
 /**
  * Second hero slide on the IT Solutions page. Reuses the
@@ -46,7 +47,7 @@ export default function InfluencerBannerSection() {
       <div className="its-container-full relative flex flex-1 pt-[124px] pb-20 md:pt-[140px] xl:pt-[150px] xl:pb-24">
 
         
-        <div className="relative flex w-full flex-col justify-end gap-7 lg:w-[55%] lg:justify-center">
+        <div className="relative flex min-w-0 w-full flex-col justify-end gap-5 lg:w-[58%] lg:justify-center">
           <div className="flex items-center gap-[10px]">
             <Image
               src={EYEBROW_STAR}
@@ -85,28 +86,26 @@ export default function InfluencerBannerSection() {
           </div>
 
           <p className="max-w-[500px] font-inter text-[16px] leading-[1.6] text-[#cbbcad] md:text-[18px]">
-            The same team that builds your software can put your product in
-            front of the right audience. We match you with creators, manage
-            briefs and approvals, and report on every rupee spent.
+            {influencer.intro[0]}
           </p>
 
           <ul className="flex flex-wrap gap-2">
-            {CHIPS.map((chip) => (
+            {influencer.includes.map((chip) => (
               <li
                 key={chip}
-                className="rounded-full border border-[#ffffff24] bg-[#ffffff0f] px-4 py-[7px] font-inter text-[13px] font-medium text-white backdrop-blur-sm"
+                className="rounded-full border border-[#ffffff24] bg-[#ffffff0f] px-3 py-[6px] font-inter text-[13px] font-medium text-white backdrop-blur-sm"
               >
                 {chip}
               </li>
             ))}
           </ul>
 
-          <div className="flex w-full flex-col gap-[14px] sm:w-auto sm:flex-row">
+          <div className="flex w-full flex-col gap-[14px] sm:w-auto sm:flex-row sm:flex-wrap">
             <Link title="Explore influencer marketing"
               href="/influencer-marketing"
               className="inline-flex items-center justify-center gap-[10px] rounded-full bg-[#c49a6c] px-7 py-[17px] font-jakarta text-[16px] font-semibold leading-[1.5] text-[#15110d] outline-none transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d9b88e]"
             >
-              <span>Explore influencer marketing</span>
+              <span>{influencer.cta}</span>
               <span aria-hidden>→</span>
             </Link>
             <a title="Plan a creator campaign"

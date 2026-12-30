@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "IT Services | Mediovate",
   description:
     "Mobile apps, web development, e-commerce, custom software, AI and influencer marketing services from Mediovate.",
-  alternates: { canonical: "/it-solutions/services" },
+  alternates: { canonical: "/services" },
 };
 
 export default function ServicesIndexPage() {

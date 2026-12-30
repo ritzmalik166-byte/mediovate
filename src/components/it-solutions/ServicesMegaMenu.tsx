@@ -63,16 +63,16 @@ export default function ServicesMegaMenu({
           }`}
         >
           <div className="flex max-h-[calc(100dvh-112px)] flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-[24px] bg-white shadow-[0px_40px_80px_-10px_#00000080]">
-            <div className="flex w-full items-start gap-[8px] px-4 pt-6 pb-4 xl:px-[24px] xl:pt-[32px] xl:pb-[24px]">
+            <div className="grid w-full shrink-0 grid-cols-3 items-start gap-[8px] px-4 min-[90rem]:flex pt-6 pb-4 xl:px-[24px] xl:pt-[32px] xl:pb-[24px]">
               {COLUMNS.map((column, index) => (
                 <div
                   key={column.slug}
-                  className={`group/col flex min-w-0 flex-1 flex-col items-start gap-[14px] rounded-[16px] px-3 py-4 transition-colors duration-200 hover:bg-[#faf6f0] xl:px-[18px] xl:py-[20px] ${
+                  className={`group/col flex min-w-0 flex-1 flex-col items-start gap-[14px] rounded-[16px] px-3 py-4 transition-colors duration-200 hover:bg-[#faf6f0] xl:px-[12px] xl:py-[20px] ${
                     open ? "its-menu-col" : ""
                   }`}
                   style={{ "--i": index } as CSSProperties}
                 >
-                  <div className="flex w-full items-center gap-[10px]">
+                  <div className="flex w-full items-center gap-[8px]">
                     <span className="flex shrink-0 items-start rounded-[10px] bg-[#f3e9dd] p-[8px] transition-colors duration-200 group-hover/col:bg-white">
                       <span className="flex size-[18px] items-center justify-center">
                         <Image
@@ -89,7 +89,7 @@ export default function ServicesMegaMenu({
                     <Link title={column.title}
                       href={categoryHref(column)}
                       onClick={onClose}
-                      className="min-w-0 flex-1 rounded-sm font-jakarta text-[14px] leading-[1.5] font-bold tracking-[-0.075px] text-[#1c1714] hover:text-[#8e6339] focus-visible:outline-2 focus-visible:outline-[#c49a6c] xl:text-[15px]"
+                      className="min-w-0 flex-1 wrap-anywhere rounded-sm font-jakarta text-[14px] leading-[1.5] font-bold tracking-[-0.075px] text-[#1c1714] hover:text-[#8e6339] focus-visible:outline-2 focus-visible:outline-[#c49a6c] xl:text-[15px]"
                     >
                       {column.title}
                     </Link>
@@ -136,7 +136,7 @@ export default function ServicesMegaMenu({
               <Link title="Talk to an expert"
                 href="/#contact"
                 onClick={onClose}
-                className="group/cta flex shrink-0 items-center gap-[10px] rounded-full bg-[#c49a6c] px-[20px] py-[12px] font-jakarta text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group/cta flex shrink-0 items-center gap-[8px] rounded-full bg-[#c49a6c] px-[20px] py-[12px] font-jakarta text-[14px] leading-[1.5] font-semibold whitespace-nowrap text-[#15110d] transition-colors hover:bg-[#d9b88e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span>Talk to an expert</span>
                 <span

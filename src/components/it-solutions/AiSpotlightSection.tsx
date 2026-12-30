@@ -72,7 +72,7 @@ function AiVisual() {
       role="img"
       data-reveal="visual"
       aria-label="Mediovate AI assistant rescheduling a customer appointment in a chat, alongside an AI voice agent on a call"
-      className="relative mx-auto h-[calc(440px*var(--s))] w-[calc(576px*var(--s))] shrink-0 [--s:0.55] min-[27.5rem]:[--s:0.68] sm:[--s:1] lg:mx-0 lg:[--s:0.75] xl:[--s:0.85] min-[90rem]:[--s:1]"
+      className="relative mx-auto h-[calc(440px*var(--s))] w-[calc(576px*var(--s))] shrink-0 [--s:0.47] min-[22.5rem]:[--s:0.55] min-[27.5rem]:[--s:0.68] sm:[--s:1] lg:mx-0 lg:[--s:0.75] xl:[--s:0.85] min-[90rem]:[--s:1]"
     >
       <div
         className="absolute left-0 top-0 h-[440px] w-[576px] origin-top-left [transform:scale(var(--s))]"

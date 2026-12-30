@@ -1,5 +1,5 @@
 import { imgLabel } from "@/lib/imgLabel";
-import { about, services, solutions, industries, process } from "@/data/itLanding";
+import { hero, about, services, solutions, industries, process } from "@/data/itLanding";
 import Image from "next/image";
 
 const ASSETS = "/assets/it-solutions/trust";
@@ -66,7 +66,7 @@ export default function TrustStatsSection() {
               <h3 className="font-jakarta text-[22px] font-bold tracking-[-0.56px] text-[#1c1714] md:text-[26px] xl:text-[28px]">
                 {about.title}
               </h3>
-              {about.intro.map(paragraph => (
+              {[hero.intro[1], ...about.intro].map(paragraph => (
                 <p key={paragraph} className="max-w-[920px] font-inter text-[15px] text-[#5e544c] md:text-[16px]">{paragraph}</p>
               ))}
             </div>

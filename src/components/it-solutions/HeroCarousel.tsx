@@ -2,7 +2,7 @@
 
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 10000;
 const LABELS = ["Custom software", "Influencer marketing"];
 
 /** Sliding hero: shows each child as a full-width slide, auto-advancing. */
@@ -11,7 +11,7 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const touchX = useRef<number | null>(null);
+  const touch = useRef<{x:number; y:number} | null>(null);
 
   const go = useCallback((next: number) => setIndex(((next % count) + count) % count), [count]);
 
@@ -32,12 +32,13 @@ export default function HeroCarousel({ children }: { children: ReactNode }) {
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
-      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+      onTouchStart={(e) => {touch.current = {x:e.touches[0].clientX,y:e.touches[0].clientY};}}
       onTouchEnd={(e) => {
-        if (touchX.current === null) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1));
-        touchX.current = null;
+        if (!touch.current) return;
+        const dy = e.changedTouches[0].clientY - touch.current.y;
+        const dx = e.changedTouches[0].clientX - touch.current.x;
+        if (Math.abs(dx) > Math.max(50, Math.abs(dy))) go(index + (dx < 0 ? 1 : -1));
+        touch.current = null;
       }}
     >
       <div
